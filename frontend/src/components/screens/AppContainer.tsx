@@ -2,11 +2,14 @@
 
 import { useState, useEffect } from "react";
 import AddSpotScreen from "@/components/screens/AddSpotScreen";
+import CommunityFeedScreen, { FeedSpot, FeedReview } from "@/components/screens/CommunityFeedScreen";
 import { API_URL } from "@/lib/api";
 
 const toSlug = (str: string) => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
 export default function AppContainer({ slug }: { slug?: string[] }) {
+  const isInitialFeed = slug?.[0] === 'feed';
+
   const [cities, setCities] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [spots, setSpots] = useState<any[]>([]);
@@ -19,8 +22,10 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   const [loadingSpots, setLoadingSpots] = useState(false);
   const [loadingSidebar, setLoadingSidebar] = useState(true);
   const [citySearch, setCitySearch] = useState("");
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(!isInitialFeed && !(slug && slug[0]));
+  const [showFeed, setShowFeed] = useState(isInitialFeed);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   const [initialSpotLoaded, setInitialSpotLoaded] = useState(false);
 
@@ -39,10 +44,16 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   // Edit spot state
   const [editOpen, setEditOpen] = useState(false);
   const [editFields, setEditFields] = useState<Record<string, string>>({});
+  const [editCategoryIds, setEditCategoryIds] = useState<string[]>([]);
   const [editEmail, setEditEmail] = useState("anonymous@example.com");
   const [editLoading, setEditLoading] = useState(false);
   const [editError, setEditError] = useState("");
   const [editSuccess, setEditSuccess] = useState(false);
+
+  // Delete spot state
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
     setLoadingSidebar(true);
@@ -58,7 +69,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
     ])
       .then(([citiesData, categoriesData]) => {
         setCities(citiesData);
-        
+
         // Override category name for display
         const mappedCategories = categoriesData.map((c: any) => {
           if (c.name.includes("Co-working") || c.name === "Co Working") {
@@ -71,16 +82,20 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
         let initialCity = null;
         let initialCategory = null;
 
-        if (slug && slug[0]) {
+        if (slug && slug[0] && slug[0] !== 'feed') {
           initialCity = citiesData.find((c: any) => toSlug(c.name) === slug[0]);
         }
-        if (slug && slug[1]) {
+        if (slug && slug[1] && slug[0] !== 'feed') {
           initialCategory = mappedCategories.find((c: any) => toSlug(c.name) === slug[1]);
         }
 
-        if (initialCity) {
+        if (slug && slug[0] === 'feed') {
+          setShowFeed(true);
+          setShowWelcome(false);
+        } else if (initialCity) {
           setActiveCity(initialCity);
           setShowWelcome(false);
+          setShowFeed(false);
         }
         if (initialCategory) {
           setActiveCategory(initialCategory);
@@ -97,7 +112,17 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   }, []);
 
   useEffect(() => {
-    if (activeCity && activeCategory) {
+    if (refreshTrigger === 0) return;
+    fetch(`${API_URL}/api/cities`)
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data) setCities(data);
+      })
+      .catch(console.error);
+  }, [refreshTrigger]);
+
+  useEffect(() => {
+    if (activeCity && activeCategory && !showFeed) {
       setLoadingSpots(true);
       fetch(`${API_URL}/api/spots?cityId=${activeCity.id}&categoryId=${activeCategory.id}`)
         .then(res => res.json())
@@ -123,12 +148,47 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
           setLoadingSpots(false);
         });
     }
-  }, [activeCity, activeCategory, slug, initialSpotLoaded]);
+  }, [activeCity, activeCategory, slug, initialSpotLoaded, showFeed, refreshTrigger]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts.length === 0) {
+        setShowWelcome(true);
+        setShowFeed(false);
+        setActiveCity(null);
+        setActiveSpot(null);
+      } else if (parts[0] === 'feed') {
+        setShowFeed(true);
+        setShowWelcome(false);
+        setActiveSpot(null);
+      } else {
+        const matchedCity = cities.find((c: any) => toSlug(c.name) === parts[0]);
+        if (matchedCity) {
+          setShowFeed(false);
+          setShowWelcome(false);
+          setActiveCity(matchedCity);
+          if (parts[1]) {
+            const matchedCat = categories.find((cat: any) => toSlug(cat.name) === parts[1]);
+            if (matchedCat) setActiveCategory(matchedCat);
+          }
+          if (!parts[2]) {
+            setActiveSpot(null);
+          }
+        }
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [cities, categories]);
 
   useEffect(() => {
     if (loadingSidebar) return;
     let path = '/';
-    if (showWelcome) {
+    if (showFeed) {
+      path = '/feed';
+    } else if (showWelcome) {
       path = '/';
     } else if (activeCity) {
       path = `/${toSlug(activeCity.name)}`;
@@ -139,8 +199,10 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
         }
       }
     }
-    window.history.pushState(null, '', path);
-  }, [activeCity, activeCategory, activeSpot, showWelcome, loadingSidebar]);
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
+  }, [activeCity, activeCategory, activeSpot, showWelcome, showFeed, loadingSidebar]);
 
   const handleUpvote = async (spotId: string, currentVotes: number) => {
     if (voteLoading[spotId] || votedSpotIds.has(spotId)) return;
@@ -220,11 +282,18 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   const handleEditSubmit = async () => {
     // Email is commented out
     // if (!editEmail.trim()) { setEditError('Your email is required to edit.'); return; }
+    if (editCategoryIds.length === 0) {
+      setEditError('Please keep at least one experience/category selected.');
+      return;
+    }
     setEditError('');
     setEditLoading(true);
     setEditSuccess(false);
     try {
-      const payload: Record<string, string> = { submitterEmail: editEmail.trim() };
+      const payload: Record<string, any> = {
+        submitterEmail: editEmail.trim(),
+        categoryIds: editCategoryIds,
+      };
       Object.entries(editFields).forEach(([k, v]) => {
         if (v.trim()) payload[k] = v.trim();
       });
@@ -235,12 +304,22 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        setEditError(err?.message || 'Update failed. Check your email matches the original submitter.');
+        setEditError(err?.message || err?.error || 'Update failed. Check your email matches the original submitter.');
         return;
       }
       const updated = await res.json();
       setActiveSpot(updated);
-      setSpots(prev => prev.map(s => s.id === updated.id ? updated : s));
+      const stillInActiveCategory =
+        !activeCategory ||
+        updated.categoryId === activeCategory.id ||
+        (Array.isArray(updated.categories) && updated.categories.some((c: any) => c.id === activeCategory.id));
+
+      if (stillInActiveCategory) {
+        setSpots(prev => prev.map(s => s.id === updated.id ? updated : s));
+      } else {
+        const fallbackCat = categories.find(c => c.id === updated.categoryId) || updated.category;
+        if (fallbackCat) setActiveCategory(fallbackCat);
+      }
       setEditSuccess(true);
       setEditOpen(false);
       setEditFields({});
@@ -253,8 +332,79 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
     }
   };
 
+  const handleDeleteSpot = async (spotId: string) => {
+    setDeleteError('');
+    setDeleteLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/api/spots/${spotId}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setDeleteError(err?.error || err?.message || 'Failed to delete spot.');
+        return;
+      }
+      setSpots(prev => prev.filter(s => s.id !== spotId));
+      setActiveSpot(null);
+      setEditOpen(false);
+      setConfirmDelete(false);
+      setRefreshTrigger(t => t + 1);
+    } catch (err) {
+      console.error('Delete failed:', err);
+      setDeleteError('Network error. Please try again.');
+    } finally {
+      setDeleteLoading(false);
+    }
+  };
+
+  const handleSpotDeletedFromFeed = (spotId: string) => {
+    setSpots(prev => prev.filter(s => s.id !== spotId));
+    if (activeSpot?.id === spotId) {
+      setActiveSpot(null);
+    }
+    setRefreshTrigger(t => t + 1);
+  };
+
+  const handleReviewAddedFromFeed = (spotId: string, savedReview: FeedReview) => {
+    setLocalReviews(prev => ({
+      ...prev,
+      [spotId]: [savedReview, ...(prev[spotId] || [])],
+    }));
+  };
+
+  const handleOpenSpotFromFeed = (spot: FeedSpot) => {
+    const targetCity = cities.find(c => c.id === spot.cityId) || spot.city;
+    const targetCategory = categories.find(c => c.id === spot.categoryId) || spot.category;
+    if (targetCity) setActiveCity(targetCity);
+    if (targetCategory) setActiveCategory(targetCategory);
+    setActiveSpot(spot);
+    setShowFeed(false);
+    setShowWelcome(false);
+    setMobileMenuOpen(false);
+  };
+
+  const goHome = () => {
+    setShowWelcome(true);
+    setShowFeed(false);
+    setActiveCity(null);
+    setActiveSpot(null);
+    setMobileMenuOpen(false);
+  };
+
+  const goFeed = () => {
+    setShowFeed(true);
+    setShowWelcome(false);
+    setActiveSpot(null);
+    setMobileMenuOpen(false);
+  };
+
   if (screen === "add") {
-    return <AddSpotScreen onBack={() => setScreen("wiki")} />;
+    return (
+      <AddSpotScreen
+        onBack={() => setScreen("wiki")}
+        onSpotAdded={() => setRefreshTrigger(t => t + 1)}
+      />
+    );
   }
 
   return (
@@ -271,8 +421,43 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       {/* Pane 1: Cities (Folders) */}
       <div className={`fixed inset-y-0 left-0 w-[280px] z-50 transform transition-transform duration-300 md:relative md:translate-x-0 md:flex md:w-[240px] shrink-0 bg-[#111] border-r border-[#333] flex-col ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-4 pl-5 pb-2 flex items-center justify-between mt-2">
-          <span className="text-[11px] font-semibold tracking-widest text-[#888] uppercase">BackdoorCity</span>
+          <button
+            onClick={goHome}
+            className="text-[11px] font-semibold tracking-widest text-[#888] hover:text-white uppercase transition-colors"
+          >
+            BackdoorCity
+          </button>
           <button className="md:hidden text-[#888] text-[18px]" onClick={() => setMobileMenuOpen(false)}>✕</button>
+        </div>
+
+        {/* Primary Nav: Home, Community Feed, Add Spot */}
+        <div className="px-3 pt-1 pb-3 space-y-0.5 border-b border-[#222] mb-2">
+          <button
+            onClick={goHome}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showWelcome && !showFeed ? 'bg-[#222] text-white' : 'hover:bg-[#1a1a1a] text-[#888]'}`}
+          >
+            <span className="text-[13px] opacity-90">❖</span>
+            <span className="text-[13px] font-medium">home</span>
+          </button>
+          <button
+            onClick={goFeed}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showFeed ? 'bg-[#222] text-white' : 'hover:bg-[#1a1a1a] text-[#888]'}`}
+          >
+            <span className="text-[13px] opacity-90">✦</span>
+            <span className="text-[13px] font-medium flex-1">community feed</span>
+            <span className="text-[10px] px-1.5 py-[1px] rounded bg-[#1f1f1f] text-[#aaa] border border-[#333]">live</span>
+          </button>
+          <button
+            onClick={() => { setMobileMenuOpen(false); setScreen("add"); }}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-left hover:bg-[#1a1a1a] text-[#888] hover:text-white transition-colors"
+          >
+            <span className="text-[14px] opacity-90">+</span>
+            <span className="text-[13px] font-medium">add a spot</span>
+          </button>
+        </div>
+
+        <div className="px-5 pb-1.5 text-[10px] font-semibold tracking-widest text-[#555] uppercase">
+          Cities
         </div>
         {/* City search */}
         <div className="px-3 pb-2">
@@ -317,14 +502,15 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
           ) : (
             <>
               {cities
+                .filter(city => (city._count?.spots ?? 0) > 0)
                 .filter(city => city.name.toLowerCase().includes(citySearch.toLowerCase()))
                 .sort((a, b) => (b._count?.spots ?? 0) - (a._count?.spots ?? 0))
                 .map(city => {
-                  const isActive = activeCity?.id === city.id;
+                  const isActive = !showFeed && !showWelcome && activeCity?.id === city.id;
                   return (
                     <div
                       key={city.id}
-                      onClick={() => { setActiveCity(city); setShowWelcome(false); setActiveSpot(null); setMobileMenuOpen(false); }}
+                      onClick={() => { setActiveCity(city); setShowWelcome(false); setShowFeed(false); setActiveSpot(null); setMobileMenuOpen(false); }}
                       className={`flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer transition-colors ${isActive ? 'bg-[#222] text-white' : 'hover:bg-[#1a1a1a] text-[#888]'
                         }`}
                     >
@@ -337,7 +523,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   )
                 })
               }
-              {citySearch && cities.filter(c => c.name.toLowerCase().includes(citySearch.toLowerCase())).length === 0 && (
+              {citySearch && cities.filter(c => (c._count?.spots ?? 0) > 0 && c.name.toLowerCase().includes(citySearch.toLowerCase())).length === 0 && (
                 <div className="px-3 py-2 text-[12px] text-[#555] italic">no cities found</div>
               )}
             </>
@@ -345,8 +531,8 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
         </div>
       </div>
 
-      {/* Pane 2: Categories (Notes List) — hidden during welcome */}
-      {!showWelcome && (
+      {/* Pane 2: Categories (Notes List) — hidden during welcome and community feed */}
+      {!showWelcome && !showFeed && (
         <div className="hidden md:flex w-[300px] shrink-0 bg-[#0a0a0a] border-r border-[#333] flex-col z-20">
           <div className="p-4 pl-5 border-b border-[#333] sticky top-0">
             <div className="text-[16px] font-medium text-white tracking-tight mb-4 flex items-center justify-between">
@@ -409,22 +595,46 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
             {/* Center Box */}
             <div className="text-[15px] font-medium text-white text-center truncate shrink-0 px-2 max-w-[50%]">
-              {activeSpot ? activeSpot.name : activeCity ? activeCity.name : "BackdoorCity"}
+              {activeSpot ? activeSpot.name : showFeed ? "Community Feed" : activeCity ? activeCity.name : "BackdoorCity"}
             </div>
 
             {/* Right Box */}
-            <div className="flex-1 flex justify-end min-w-0">
-              {activeCity && !activeSpot && (
-                <button onClick={() => setScreen("add")} className="text-[#888] hover:text-white transition-colors">
+            <div className="flex-1 flex justify-end items-center gap-2 min-w-0">
+              {!activeSpot && !showFeed && (
+                <button
+                  onClick={goFeed}
+                  className="text-[12px] px-2.5 py-1 rounded border border-[#333] text-[#ccc] hover:text-white hover:border-[#555] transition-colors"
+                >
+                  Feed
+                </button>
+              )}
+              {!activeSpot && (
+                <button onClick={() => setScreen("add")} className="text-[#888] hover:text-white transition-colors p-1">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>
                 </button>
               )}
             </div>
           </div>
         </div>
-        <div className="relative z-10 flex-1 overflow-y-auto px-6 md:px-16 py-8 md:py-20">
-          <div className="max-w-[720px] mx-auto">
-            {showWelcome && !activeCity ? (
+        <div className={`relative z-10 flex-1 overflow-y-auto ${showFeed ? 'px-4 sm:px-6 md:px-10 py-6 md:py-12' : 'px-6 md:px-16 py-8 md:py-20'}`}>
+          <div className={`${showFeed ? 'max-w-[1120px]' : 'max-w-[720px]'} mx-auto`}>
+            {showFeed ? (
+              <CommunityFeedScreen
+                cities={cities}
+                categories={categories}
+                localVotes={localVotes}
+                votedSpotIds={votedSpotIds}
+                voteLoading={voteLoading}
+                localReviews={localReviews}
+                refreshTrigger={refreshTrigger}
+                onUpvote={handleUpvote}
+                onDownvote={handleDownvote}
+                onReviewAdded={handleReviewAddedFromFeed}
+                onOpenSpot={handleOpenSpotFromFeed}
+                onSpotDeleted={handleSpotDeletedFromFeed}
+                onAddSpot={() => setScreen("add")}
+              />
+            ) : showWelcome && !activeCity ? (
               <div className="animate-in fade-in duration-500">
                 {/* Hero */}
                 <div className="mb-14">
@@ -437,6 +647,15 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3">
+                    <button
+                      onClick={goFeed}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-[14px] font-semibold hover:bg-[#eaeaea] transition-colors w-fit"
+                    >
+                      <span>✦</span>
+                      <span>Community Feed</span>
+                      <span>→</span>
+                    </button>
+
                     {/* Twitter/X Share */}
                     <button
                       onClick={() => {
@@ -525,8 +744,14 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 </div>
 
                 {/* CTA */}
-                <div className="border-t border-[#222] pt-8 flex items-center gap-4">
+                <div className="border-t border-[#222] pt-8 flex flex-wrap items-center justify-between gap-4">
                   <div className="text-[13px] text-[#555]">← Pick a city from the sidebar to get started</div>
+                  <button
+                    onClick={goFeed}
+                    className="text-[13px] text-white hover:underline underline-offset-4 decoration-[#555]"
+                  >
+                    Or browse the Community Feed →
+                  </button>
                 </div>
               </div>
             ) : !activeSpot ? (
@@ -592,40 +817,82 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
             ) : (
               // Spot Detail View Inline
               <div className="animate-in fade-in duration-300">
-                {/* Breadcrumb + Edit toggle */}
-                <div className="mb-8 text-[13px] font-medium text-[#666] flex items-center justify-between">
+                {/* Breadcrumb + Edit/Delete toggles */}
+                <div className="mb-8 text-[13px] font-medium text-[#666] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="cursor-pointer hover:text-white transition-colors" onClick={() => { setActiveSpot(null); setEditOpen(false); setEditSuccess(false); }}>
+                    <span className="cursor-pointer hover:text-white transition-colors" onClick={() => { setActiveSpot(null); setEditOpen(false); setEditSuccess(false); setConfirmDelete(false); setDeleteError(''); }}>
                       {activeCategory?.name}
                     </span>
                     <span>/</span>
                     <span className="text-white">{activeSpot.name}</span>
                   </div>
-                  <button
-                    onClick={() => {
-                      if (!editOpen) {
-                        setEditFields({
-                          name: activeSpot.name || '',
-                          area: activeSpot.area || '',
-                          description: activeSpot.description || activeSpot.desc || '',
-                          time: activeSpot.time || '',
-                          price: activeSpot.price || '',
-                          locationUrl: activeSpot.locationUrl || '',
-                        });
-                        setEditEmail('');
-                        setEditError('');
-                        setEditSuccess(false);
-                      }
-                      setEditOpen(o => !o);
-                    }}
-                    className={`text-[13px] font-medium px-3 py-1 rounded border transition-colors ${editOpen
-                      ? 'bg-white text-black border-white'
-                      : 'bg-transparent text-[#888] border-[#333] hover:text-white hover:border-[#666]'
-                      }`}
-                  >
-                    {editOpen ? 'Cancel' : 'Edit'}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => {
+                        if (!editOpen) {
+                          setEditFields({
+                            name: activeSpot.name || '',
+                            area: activeSpot.area || '',
+                            description: activeSpot.description || activeSpot.desc || '',
+                            time: activeSpot.time || '',
+                            price: activeSpot.price || '',
+                            locationUrl: activeSpot.locationUrl || '',
+                          });
+                          const currentCats: string[] = Array.isArray(activeSpot.categories) && activeSpot.categories.length > 0
+                            ? activeSpot.categories.map((c: any) => c.id)
+                            : activeSpot.categoryId
+                              ? [activeSpot.categoryId]
+                              : [];
+                          setEditCategoryIds(currentCats);
+                          setEditEmail('');
+                          setEditError('');
+                          setEditSuccess(false);
+                        }
+                        setConfirmDelete(false);
+                        setDeleteError('');
+                        setEditOpen(o => !o);
+                      }}
+                      className={`text-[13px] font-medium px-3 py-1 rounded border transition-colors ${editOpen
+                        ? 'bg-white text-black border-white'
+                        : 'bg-transparent text-[#888] border-[#333] hover:text-white hover:border-[#666]'
+                        }`}
+                    >
+                      {editOpen ? 'Cancel' : 'Edit'}
+                    </button>
+
+                    {!confirmDelete ? (
+                      <button
+                        onClick={() => { setEditOpen(false); setDeleteError(''); setConfirmDelete(true); }}
+                        className="text-[13px] font-medium px-3 py-1 rounded border border-[#333] text-[#888] hover:text-red-400 hover:border-red-400/50 transition-colors"
+                      >
+                        Delete
+                      </button>
+                    ) : (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleDeleteSpot(activeSpot.id)}
+                          disabled={deleteLoading}
+                          className="text-[12px] font-semibold px-3 py-1 rounded bg-red-500/20 text-red-300 border border-red-500/40 hover:bg-red-500/30 transition-colors disabled:opacity-50"
+                        >
+                          {deleteLoading ? 'Deleting…' : 'Confirm delete'}
+                        </button>
+                        <button
+                          onClick={() => { setConfirmDelete(false); setDeleteError(''); }}
+                          disabled={deleteLoading}
+                          className="text-[12px] px-2.5 py-1 rounded border border-[#333] text-[#888] hover:text-white transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
+
+                {deleteError && (
+                  <div className="mb-6 text-[13px] text-red-400 border border-red-400/30 bg-red-400/5 rounded px-4 py-2">
+                    {deleteError}
+                  </div>
+                )}
 
                 {/* Inline Edit Form */}
                 {editOpen && (
@@ -659,6 +926,34 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                           )}
                         </div>
                       ))}
+
+                      <div className="flex gap-4 items-start">
+                        <label className="text-[13px] text-[#666] w-[110px] pt-1.5 shrink-0">Experiences</label>
+                        <div className="flex-1 flex flex-wrap gap-2">
+                          {categories.map(cat => {
+                            const selected = editCategoryIds.includes(cat.id);
+                            return (
+                              <button
+                                type="button"
+                                key={cat.id}
+                                onClick={() =>
+                                  setEditCategoryIds(prev =>
+                                    prev.includes(cat.id) ? prev.filter(id => id !== cat.id) : [...prev, cat.id]
+                                  )
+                                }
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-[12px] transition-colors ${
+                                  selected
+                                    ? 'bg-white text-black border-white font-medium'
+                                    : 'bg-black text-[#aaa] border-[#333] hover:border-[#666] hover:text-white'
+                                }`}
+                              >
+                                <span className={selected ? '' : 'grayscale'}>{cat.icon}</span>
+                                <span>{cat.name}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
 
                       {/* Email field commented out
                       <div className="border-t border-[#333] pt-4 flex gap-4 items-start">
@@ -707,7 +1002,44 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 </div>
 
                 <div className="mb-10">
-                  <h1 className="text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-6">{activeSpot.name}</h1>
+                  <h1 className="text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-4">{activeSpot.name}</h1>
+
+                  {(() => {
+                    const spotCategories: any[] =
+                      Array.isArray(activeSpot.categories) && activeSpot.categories.length > 0
+                        ? activeSpot.categories
+                        : activeSpot.category
+                          ? [activeSpot.category]
+                          : activeCategory
+                            ? [activeCategory]
+                            : [];
+                    if (spotCategories.length === 0) return null;
+                    return (
+                      <div className="flex flex-wrap items-center gap-2 mb-6">
+                        {spotCategories.map((cat: any) => {
+                          const mappedCat = categories.find(c => c.id === cat.id) || cat;
+                          const isCurrent = activeCategory?.id === cat.id;
+                          return (
+                            <button
+                              key={cat.id}
+                              onClick={() => {
+                                setActiveCategory(mappedCat);
+                                setActiveSpot(activeSpot);
+                              }}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[12px] border transition-colors ${
+                                isCurrent
+                                  ? 'bg-[#1a1a1a] text-white border-[#555]'
+                                  : 'bg-[#0a0a0a] text-[#888] border-[#2a2a2a] hover:text-white hover:border-[#444]'
+                              }`}
+                            >
+                              <span className="grayscale">{mappedCat.icon}</span>
+                              <span>{mappedCat.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
 
                   <div className="flex flex-wrap items-center gap-4 py-4 border-y border-[#333]">
                     <div className="flex flex-col">
@@ -808,7 +1140,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                     className="flex items-center gap-2 px-4 py-2 rounded-md border border-[#333] text-[14px] font-medium transition-colors sm:text-pink-400 text-white sm:hover:border-pink-400/50 hover:border-[#666] sm:hover:bg-pink-400/10 hover:bg-[#111]"
                   >
                     <svg className="hidden sm:block" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
-                    <svg className="sm:hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                    <svg className="sm:hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline points="16 6 12 2 8 6" /><line x1="12" y1="2" x2="12" y2="15" /></svg>
                     <span className="hidden sm:inline">IG Story / Share</span>
                     <span className="sm:hidden">Share</span>
                   </button>
@@ -819,7 +1151,14 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
                   <div className="space-y-6 mb-10">
                     {(() => {
-                      const spotRevs = [...(localReviews[activeSpot.id] || []), ...(activeSpot.reviews || [])];
+                      const rawRevs = [...(localReviews[activeSpot.id] || []), ...(activeSpot.reviews || [])];
+                      const seen = new Set<string>();
+                      const spotRevs = rawRevs.filter((r: any) => {
+                        const key = r.id || `${r.submitterHandle}-${r.text || r.t}-${r.createdAt}`;
+                        if (seen.has(key)) return false;
+                        seen.add(key);
+                        return true;
+                      });
                       if (spotRevs.length === 0) {
                         return <div className="text-[#666] text-[14px] italic">No reviews yet. Be the first to add a note.</div>;
                       }

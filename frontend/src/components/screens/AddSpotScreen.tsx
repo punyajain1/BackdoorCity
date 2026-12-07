@@ -6,9 +6,10 @@ import { API_URL } from "@/lib/api";
 
 interface Props {
   onBack: () => void;
+  onSpotAdded?: () => void;
 }
 
-export default function AddSpotScreen({ onBack }: Props) {
+export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState("anonymous@example.com");
   const [otpSent, setOtpSent] = useState(false);
@@ -20,7 +21,7 @@ export default function AddSpotScreen({ onBack }: Props) {
   const [name, setName] = useState("");
   const [area, setArea] = useState("");
   const [cityId, setCityId] = useState("");
-  const [categoryId, setCategoryId] = useState("");
+  const [categoryIds, setCategoryIds] = useState<string[]>([]);
   const [link, setLink] = useState("");
   const [desc, setDesc] = useState("");
   const [time, setTime] = useState("");
@@ -44,15 +45,26 @@ export default function AddSpotScreen({ onBack }: Props) {
     fetch(`${API_URL}/api/categories`)
       .then(res => res.json())
       .then(data => {
-        setCategories(data);
-        if (data.length) setCategoryId(data[0].id);
+        const mapped = data.map((c: any) =>
+          c.name.includes("Co-working") || c.name === "Co Working"
+            ? { ...c, name: "Co Working Space" }
+            : c
+        );
+        setCategories(mapped);
+        if (mapped.length) setCategoryIds([mapped[0].id]);
       })
       .catch(console.error);
   }, []);
 
+  const toggleCategory = (id: string) => {
+    setCategoryIds(prev =>
+      prev.includes(id) ? prev.filter(c => c !== id) : [...prev, id]
+    );
+  };
+
   const submitSpot = async () => {
-    if (!name || !area || !desc || !link || !cityId || !categoryId) {
-      return alert("Please fill all required fields.");
+    if (!name || !area || !desc || !link || !cityId || categoryIds.length === 0) {
+      return alert("Please fill all required fields and pick at least one category.");
     }
 
     try {
@@ -60,13 +72,16 @@ export default function AddSpotScreen({ onBack }: Props) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name, area, locationUrl: link, cityId, categoryId,
+          name, area, locationUrl: link, cityId,
+          categoryId: categoryIds[0],
+          categoryIds,
           time, price, description: desc, submitterEmail: email,
           submitterHandle: handle.trim() ? (handle.startsWith('@') ? handle.trim() : `@${handle.trim()}`) : "anonymous"
         })
       });
       if (res.ok) {
         alert("Spot added successfully!");
+        onSpotAdded?.();
         onBack();
       } else {
         alert("Failed to submit.");
@@ -171,12 +186,32 @@ export default function AddSpotScreen({ onBack }: Props) {
                 </select>
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-0">
-              <label className="text-[13px] text-[#666] w-full sm:w-[130px] shrink-0 sm:pr-3 sm:py-2">Category</label>
+            <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-0">
+              <label className="text-[13px] text-[#666] w-full sm:w-[130px] shrink-0 sm:pr-3 sm:py-2">Experiences</label>
               <div className="flex-1">
-                <select value={categoryId} onChange={e => setCategoryId(e.target.value)} className="w-full border border-[#333] rounded-[6px] py-1.5 px-2.5 text-[13px] bg-black outline-none focus:border-[#666] font-sans">
-                  {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
+                <div className="flex flex-wrap gap-2">
+                  {categories.map(c => {
+                    const selected = categoryIds.includes(c.id);
+                    return (
+                      <button
+                        type="button"
+                        key={c.id}
+                        onClick={() => toggleCategory(c.id)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border text-[12px] transition-colors ${
+                          selected
+                            ? 'bg-white text-black border-white font-medium'
+                            : 'bg-black text-[#aaa] border-[#333] hover:border-[#666] hover:text-white'
+                        }`}
+                      >
+                        <span className={selected ? '' : 'grayscale'}>{c.icon}</span>
+                        <span>{c.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="text-[11px] text-[#555] mt-1.5">
+                  Select one or more experiences where this place belongs ({categoryIds.length} selected)
+                </div>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-1 sm:gap-0">

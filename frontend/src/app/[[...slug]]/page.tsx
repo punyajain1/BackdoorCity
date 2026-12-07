@@ -28,6 +28,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     }
   };
 
+  if (slug && slug[0] === 'feed') {
+    return {
+      title: "Community Feed | BackdoorCity",
+      description: "Browse new additions and classic community spots, upvote favorites, and drop notes across Indian cities.",
+      metadataBase: new URL(baseUrl),
+      openGraph: {
+        title: "Community Feed | BackdoorCity",
+        description: "Browse new additions and classic community spots, upvote favorites, and drop notes across Indian cities.",
+        images: ['/api/og'],
+        type: 'website',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: "Community Feed | BackdoorCity",
+        description: "Browse new additions and classic community spots, upvote favorites, and drop notes across Indian cities.",
+        images: ['/api/og'],
+      }
+    };
+  }
+
   if (!slug || slug.length < 3) {
     return defaultMeta;
   }

@@ -18,10 +18,11 @@ model City {
 }
 
 model Category {
-  id        String   @id @default(uuid())
-  name      String
-  icon      String
-  spots     Spot[]
+  id           String   @id @default(uuid())
+  name         String
+  icon         String
+  primarySpots Spot[]   @relation("PrimaryCategory")
+  spots        Spot[]   @relation("SpotCategories")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -37,7 +38,8 @@ model Spot {
   city            City     @relation(fields: [cityId], references: [id])
   
   categoryId      String
-  category        Category @relation(fields: [categoryId], references: [id])
+  category        Category   @relation("PrimaryCategory", fields: [categoryId], references: [id])
+  categories      Category[] @relation("SpotCategories")
   
   time            String?
   price           String?
