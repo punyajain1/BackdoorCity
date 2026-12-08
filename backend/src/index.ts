@@ -230,33 +230,45 @@ app.get('/api/feed', async (req, res) => {
   }
 });
 
+async function requireClerkAuth(
+  req: express.Request,
+  res: express.Response,
+  actionDescription: string
+): Promise<{ sub?: string; clerkSecretKey?: string } | null> {
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+
+  if (!token) {
+    res.status(401).json({ error: `Sign in required to ${actionDescription}.` });
+    return null;
+  }
+
+  const clerkSecretKey = process.env.CLERK_SECRET_KEY;
+  const clerkJwtKey = process.env.CLERK_JWT_KEY;
+
+  if (!clerkSecretKey && !clerkJwtKey) {
+    res.status(500).json({ error: 'Authentication is not configured on the server (missing CLERK_SECRET_KEY).' });
+    return null;
+  }
+
+  try {
+    const verifiedPayload = await verifyToken(token, {
+      secretKey: clerkSecretKey,
+      jwtKey: clerkJwtKey,
+    });
+    return { sub: verifiedPayload?.sub ? String(verifiedPayload.sub) : undefined, clerkSecretKey };
+  } catch (authError) {
+    console.warn('Clerk token verification failed:', authError);
+    res.status(401).json({ error: 'Invalid or expired session. Please sign in again.' });
+    return null;
+  }
+}
+
 // Create a new spot (requires signed-in Clerk session)
 app.post('/api/spots', async (req, res) => {
   try {
-    const authHeader = req.headers.authorization;
-    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-
-    if (!token) {
-      return res.status(401).json({ error: 'Sign in required to add a spot.' });
-    }
-
-    const clerkSecretKey = process.env.CLERK_SECRET_KEY;
-    const clerkJwtKey = process.env.CLERK_JWT_KEY;
-
-    if (!clerkSecretKey && !clerkJwtKey) {
-      return res.status(500).json({ error: 'Authentication is not configured on the server (missing CLERK_SECRET_KEY).' });
-    }
-
-    let verifiedPayload: any;
-    try {
-      verifiedPayload = await verifyToken(token, {
-        secretKey: clerkSecretKey,
-        jwtKey: clerkJwtKey,
-      });
-    } catch (authError) {
-      console.warn('Clerk token verification failed:', authError);
-      return res.status(401).json({ error: 'Invalid or expired session. Please sign in again.' });
-    }
+    const authResult = await requireClerkAuth(req, res, 'add a spot');
+    if (!authResult) return;
 
     const { name, area, locationUrl, cityId, categoryId, categoryIds, time, price, description, submitterEmail, submitterHandle } = req.body;
 
@@ -264,10 +276,10 @@ app.post('/api/spots', async (req, res) => {
       ? submitterEmail.trim()
       : '';
 
-    if (clerkSecretKey && verifiedPayload?.sub) {
+    if (authResult.clerkSecretKey && authResult.sub) {
       try {
-        const clerk = createClerkClient({ secretKey: clerkSecretKey });
-        const clerkUser = await clerk.users.getUser(String(verifiedPayload.sub));
+        const clerk = createClerkClient({ secretKey: authResult.clerkSecretKey });
+        const clerkUser = await clerk.users.getUser(authResult.sub);
         const primaryEmail =
           clerkUser.emailAddresses.find((e) => e.id === clerkUser.primaryEmailAddressId)?.emailAddress ||
           clerkUser.emailAddresses[0]?.emailAddress;
@@ -297,7 +309,7 @@ app.post('/api/spots', async (req, res) => {
         time,
         price,
         description,
-        submitterEmail: verifiedEmail || String(verifiedPayload?.sub || 'authenticated-user'),
+        submitterEmail: verifiedEmail || authResult.sub || 'authenticated-user',
         submitterHandle: submitterHandle || 'anonymous',
         verified: false,
         tags: []
@@ -391,12 +403,12 @@ app.post('/api/spots/:spotId/downvote', async (req, res) => {
   }
 });
 
-// Edit an existing spot (partial update)
-// NOTE: Email verification via OTP is required but currently DISABLED.
-// When auth is enabled, verify that `submitterEmail` matches the original spot's submitterEmail
-// before allowing the update to go through.
+// Edit an existing spot (partial update, requires signed-in Clerk session)
 app.patch('/api/spots/:spotId', async (req, res) => {
   try {
+    const authResult = await requireClerkAuth(req, res, 'edit a spot');
+    if (!authResult) return;
+
     const { spotId } = req.params;
     const { name, area, locationUrl, categoryId, categoryIds, time, price, description, submitterHandle, tags, verified, submitterEmail } = req.body;
 
@@ -465,9 +477,12 @@ app.patch('/api/spots/:spotId', async (req, res) => {
   }
 });
 
-// Delete an existing spot along with its reviews and votes
+// Delete an existing spot along with its reviews and votes (requires signed-in Clerk session)
 app.delete('/api/spots/:spotId', async (req, res) => {
   try {
+    const authResult = await requireClerkAuth(req, res, 'delete a spot');
+    if (!authResult) return;
+
     const { spotId } = req.params;
 
     const existing = await prisma.spot.findUnique({ where: { id: spotId } });

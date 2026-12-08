@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
+import { SignInButton, SignUpButton, UserButton, useAuth, useUser } from "@clerk/nextjs";
 import AddSpotScreen from "@/components/screens/AddSpotScreen";
 import CommunityFeedScreen, { FeedSpot, FeedReview } from "@/components/screens/CommunityFeedScreen";
 import { API_URL } from "@/lib/api";
@@ -10,6 +10,7 @@ const toSlug = (str: string) => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 export default function AppContainer({ slug }: { slug?: string[] }) {
   const { isLoaded: authLoaded, isSignedIn, user } = useUser();
+  const { getToken } = useAuth();
   const isInitialFeed = slug?.[0] === 'feed';
 
   const [cities, setCities] = useState<any[]>([]);
@@ -56,6 +57,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [authPromptAction, setAuthPromptAction] = useState<'edit' | 'delete' | null>(null);
 
   useEffect(() => {
     setLoadingSidebar(true);
@@ -282,8 +284,10 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   };
 
   const handleEditSubmit = async () => {
-    // Email is commented out
-    // if (!editEmail.trim()) { setEditError('Your email is required to edit.'); return; }
+    if (!isSignedIn) {
+      setEditError('Please sign in to edit this spot.');
+      return;
+    }
     if (editCategoryIds.length === 0) {
       setEditError('Please keep at least one experience/category selected.');
       return;
@@ -292,8 +296,14 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
     setEditLoading(true);
     setEditSuccess(false);
     try {
+      const token = await getToken();
+      if (!token) {
+        setEditError('Authentication session expired. Please sign in again.');
+        return;
+      }
+
       const payload: Record<string, any> = {
-        submitterEmail: editEmail.trim(),
+        submitterEmail: user?.primaryEmailAddress?.emailAddress || editEmail.trim(),
         categoryIds: editCategoryIds,
       };
       Object.entries(editFields).forEach(([k, v]) => {
@@ -301,12 +311,15 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       });
       const res = await fetch(`${API_URL}/api/spots/${activeSpot.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
         body: JSON.stringify(payload),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        setEditError(err?.message || err?.error || 'Update failed. Check your email matches the original submitter.');
+        setEditError(err?.error || err?.message || 'Update failed. Please try again.');
         return;
       }
       const updated = await res.json();
@@ -335,11 +348,24 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   };
 
   const handleDeleteSpot = async (spotId: string) => {
+    if (!isSignedIn) {
+      setDeleteError('Please sign in to delete this spot.');
+      return;
+    }
     setDeleteError('');
     setDeleteLoading(true);
     try {
+      const token = await getToken();
+      if (!token) {
+        setDeleteError('Authentication session expired. Please sign in again.');
+        return;
+      }
+
       const res = await fetch(`${API_URL}/api/spots/${spotId}`, {
         method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -883,7 +909,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 {/* Breadcrumb + Edit/Delete toggles */}
                 <div className="mb-8 text-[13px] font-medium text-[#666] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="cursor-pointer hover:text-white transition-colors" onClick={() => { setActiveSpot(null); setEditOpen(false); setEditSuccess(false); setConfirmDelete(false); setDeleteError(''); }}>
+                    <span className="cursor-pointer hover:text-white transition-colors" onClick={() => { setActiveSpot(null); setEditOpen(false); setEditSuccess(false); setConfirmDelete(false); setDeleteError(''); setAuthPromptAction(null); }}>
                       {activeCategory?.name}
                     </span>
                     <span>/</span>
@@ -892,6 +918,12 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => {
+                        if (!authLoaded || !isSignedIn) {
+                          setEditOpen(false);
+                          setConfirmDelete(false);
+                          setAuthPromptAction(prev => prev === 'edit' ? null : 'edit');
+                          return;
+                        }
                         if (!editOpen) {
                           setEditFields({
                             name: activeSpot.name || '',
@@ -911,6 +943,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                           setEditError('');
                           setEditSuccess(false);
                         }
+                        setAuthPromptAction(null);
                         setConfirmDelete(false);
                         setDeleteError('');
                         setEditOpen(o => !o);
@@ -925,7 +958,18 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
                     {!confirmDelete ? (
                       <button
-                        onClick={() => { setEditOpen(false); setDeleteError(''); setConfirmDelete(true); }}
+                        onClick={() => {
+                          if (!authLoaded || !isSignedIn) {
+                            setEditOpen(false);
+                            setConfirmDelete(false);
+                            setAuthPromptAction(prev => prev === 'delete' ? null : 'delete');
+                            return;
+                          }
+                          setAuthPromptAction(null);
+                          setEditOpen(false);
+                          setDeleteError('');
+                          setConfirmDelete(true);
+                        }}
                         className="text-[13px] font-medium px-3 py-1 rounded border border-[#333] text-[#888] hover:text-red-400 hover:border-red-400/50 transition-colors"
                       >
                         Delete
@@ -950,6 +994,32 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                     )}
                   </div>
                 </div>
+
+                {authPromptAction && !isSignedIn && (
+                  <div className="mb-6 bg-[#0a0a0a] border border-[#333] rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-[13px] text-[#ccc]">
+                      Sign in or create an account to {authPromptAction === 'delete' ? 'delete' : 'edit'} this spot.
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <SignInButton mode="modal">
+                        <button className="px-3.5 py-1.5 rounded bg-white text-black text-[12px] font-semibold hover:bg-[#eaeaea] transition-colors">
+                          Sign in
+                        </button>
+                      </SignInButton>
+                      <SignUpButton mode="modal">
+                        <button className="px-3.5 py-1.5 rounded border border-[#333] text-[#ccc] text-[12px] font-medium hover:text-white hover:border-[#666] transition-colors">
+                          Sign up
+                        </button>
+                      </SignUpButton>
+                      <button
+                        onClick={() => setAuthPromptAction(null)}
+                        className="px-2 py-1 text-[12px] text-[#666] hover:text-white transition-colors"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {deleteError && (
                   <div className="mb-6 text-[13px] text-red-400 border border-red-400/30 bg-red-400/5 rounded px-4 py-2">

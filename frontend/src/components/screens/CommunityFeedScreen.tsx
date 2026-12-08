@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { SignInButton, SignUpButton, useAuth, useUser } from "@clerk/nextjs";
 import { API_URL } from "@/lib/api";
 
 export interface FeedCity {
@@ -152,6 +153,9 @@ export default function CommunityFeedScreen({
   onSpotDeleted,
   onAddSpot,
 }: CommunityFeedScreenProps) {
+  const { isLoaded: authLoaded, isSignedIn } = useUser();
+  const { getToken } = useAuth();
+
   const [sort, setSort] = useState<SortOption>("newest");
   const [selectedCityId, setSelectedCityId] = useState<string>("all");
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("all");
@@ -370,11 +374,30 @@ export default function CommunityFeedScreen({
   };
 
   const handleDeleteSpot = async (spotId: string) => {
+    if (!isSignedIn) {
+      setDeleteCardError((prev) => ({
+        ...prev,
+        [spotId]: "Sign in required to delete a spot.",
+      }));
+      return;
+    }
     setDeleteCardError((prev) => ({ ...prev, [spotId]: "" }));
     setDeletingId(spotId);
     try {
+      const token = await getToken();
+      if (!token) {
+        setDeleteCardError((prev) => ({
+          ...prev,
+          [spotId]: "Session expired. Please sign in again.",
+        }));
+        return;
+      }
+
       const res = await fetch(`${API_URL}/api/spots/${spotId}`, {
         method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
@@ -853,22 +876,43 @@ export default function CommunityFeedScreen({
 
                       <div className="flex items-center gap-3">
                         {confirmDeleteId === spot.id ? (
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              onClick={() => handleDeleteSpot(spot.id)}
-                              disabled={deletingId === spot.id}
-                              className="text-[11px] px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40 hover:bg-red-500/30 transition-colors disabled:opacity-50"
-                            >
-                              {deletingId === spot.id ? "Deleting…" : "Confirm"}
-                            </button>
-                            <button
-                              onClick={() => setConfirmDeleteId(null)}
-                              disabled={deletingId === spot.id}
-                              className="text-[11px] text-[#777] hover:text-white transition-colors"
-                            >
-                              Cancel
-                            </button>
-                          </div>
+                          !authLoaded || !isSignedIn ? (
+                            <div className="flex items-center gap-1.5">
+                              <SignInButton mode="modal">
+                                <button className="text-[11px] px-2 py-0.5 rounded bg-white text-black font-medium hover:bg-[#eaeaea] transition-colors">
+                                  Sign in to delete
+                                </button>
+                              </SignInButton>
+                              <SignUpButton mode="modal">
+                                <button className="text-[11px] px-2 py-0.5 rounded border border-[#333] text-[#aaa] hover:text-white transition-colors">
+                                  Sign up
+                                </button>
+                              </SignUpButton>
+                              <button
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="text-[11px] text-[#777] hover:text-white transition-colors"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                onClick={() => handleDeleteSpot(spot.id)}
+                                disabled={deletingId === spot.id}
+                                className="text-[11px] px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40 hover:bg-red-500/30 transition-colors disabled:opacity-50"
+                              >
+                                {deletingId === spot.id ? "Deleting…" : "Confirm"}
+                              </button>
+                              <button
+                                onClick={() => setConfirmDeleteId(null)}
+                                disabled={deletingId === spot.id}
+                                className="text-[11px] text-[#777] hover:text-white transition-colors"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          )
                         ) : (
                           <button
                             onClick={() => setConfirmDeleteId(spot.id)}
