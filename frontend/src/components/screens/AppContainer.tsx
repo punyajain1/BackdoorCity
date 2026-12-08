@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 import AddSpotScreen from "@/components/screens/AddSpotScreen";
 import CommunityFeedScreen, { FeedSpot, FeedReview } from "@/components/screens/CommunityFeedScreen";
 import { API_URL } from "@/lib/api";
@@ -8,6 +9,7 @@ import { API_URL } from "@/lib/api";
 const toSlug = (str: string) => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
 export default function AppContainer({ slug }: { slug?: string[] }) {
+  const { isLoaded: authLoaded, isSignedIn, user } = useUser();
   const isInitialFeed = slug?.[0] === 'feed';
 
   const [cities, setCities] = useState<any[]>([]);
@@ -452,7 +454,10 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
             className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-left hover:bg-[#1a1a1a] text-[#888] hover:text-white transition-colors"
           >
             <span className="text-[14px] opacity-90">+</span>
-            <span className="text-[13px] font-medium">add a spot</span>
+            <span className="text-[13px] font-medium flex-1">add a spot</span>
+            {authLoaded && !isSignedIn && (
+              <span className="text-[10px] px-1.5 py-[1px] rounded bg-[#1a1a1a] text-[#777] border border-[#2a2a2a]">sign in</span>
+            )}
           </button>
         </div>
 
@@ -527,6 +532,38 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 <div className="px-3 py-2 text-[12px] text-[#555] italic">no cities found</div>
               )}
             </>
+          )}
+        </div>
+
+        {/* Account / Auth Footer */}
+        <div className="p-3 border-t border-[#222] bg-[#0d0d0d]">
+          {!authLoaded ? (
+            <div className="h-8 rounded bg-[#1a1a1a] animate-pulse" />
+          ) : isSignedIn ? (
+            <div className="flex items-center gap-2.5 px-1 py-0.5">
+              <UserButton />
+              <div className="min-w-0 flex-1">
+                <div className="text-[12px] font-medium text-white truncate">
+                  {user?.fullName || user?.username || "Signed in"}
+                </div>
+                <div className="text-[10px] text-[#666] truncate">
+                  {user?.primaryEmailAddress?.emailAddress || ""}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <SignInButton mode="modal">
+                <button className="flex-1 px-3 py-1.5 rounded-md bg-white text-black text-[12px] font-semibold hover:bg-[#eaeaea] transition-colors">
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button className="flex-1 px-3 py-1.5 rounded-md border border-[#333] bg-black text-[#ccc] text-[12px] font-medium hover:text-white hover:border-[#555] transition-colors">
+                  Sign up
+                </button>
+              </SignUpButton>
+            </div>
           )}
         </div>
       </div>
@@ -613,6 +650,17 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>
                 </button>
               )}
+              {authLoaded && (
+                isSignedIn ? (
+                  <UserButton />
+                ) : (
+                  <SignInButton mode="modal">
+                    <button className="text-[12px] px-2.5 py-1 rounded bg-white text-black font-medium">
+                      Sign in
+                    </button>
+                  </SignInButton>
+                )
+              )}
             </div>
           </div>
         </div>
@@ -655,6 +703,21 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                       <span>Community Feed</span>
                       <span>→</span>
                     </button>
+
+                    {authLoaded && !isSignedIn && (
+                      <>
+                        <SignInButton mode="modal">
+                          <button className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#333] bg-[#0a0a0a] text-[14px] font-medium text-white hover:border-white/50 hover:bg-white/10 transition-colors w-fit">
+                            Sign in
+                          </button>
+                        </SignInButton>
+                        <SignUpButton mode="modal">
+                          <button className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#333] text-[14px] font-medium text-[#aaa] hover:text-white hover:border-[#666] transition-colors w-fit">
+                            Sign up
+                          </button>
+                        </SignUpButton>
+                      </>
+                    )}
 
                     {/* Twitter/X Share */}
                     <button

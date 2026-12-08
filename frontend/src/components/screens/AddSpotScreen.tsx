@@ -1,8 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { PageLayout, PageHeader, Breadcrumb, Chip } from "@/components/ui/Shared";
+import { SignInButton, SignUpButton, UserButton, useAuth, useUser } from "@clerk/nextjs";
+import { PageLayout, PageHeader, Breadcrumb } from "@/components/ui/Shared";
 import { API_URL } from "@/lib/api";
+
+interface CityOption {
+  id: string;
+  name: string;
+}
+
+interface CategoryOption {
+  id: string;
+  name: string;
+  icon: string;
+}
 
 interface Props {
   onBack: () => void;
@@ -10,12 +22,13 @@ interface Props {
 }
 
 export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
+  const { isLoaded, isSignedIn, user } = useUser();
+  const { getToken } = useAuth();
+
   const [step, setStep] = useState<1 | 2>(1);
-  const [email, setEmail] = useState("anonymous@example.com");
-  const [otpSent, setOtpSent] = useState(false);
-  const [otp, setOtp] = useState("");
   const [handle, setHandle] = useState("");
-  const [verified, setVerified] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   // Spot form state
   const [name, setName] = useState("");
@@ -28,14 +41,14 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
   const [price, setPrice] = useState("₹ under 200");
 
   // Data for selects
-  const [cities, setCities] = useState<any[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
+  const [cities, setCities] = useState<CityOption[]>([]);
+  const [categories, setCategories] = useState<CategoryOption[]>([]);
 
   useEffect(() => {
     // Fetch cities
     fetch(`${API_URL}/api/cities`)
       .then(res => res.json())
-      .then(data => {
+      .then((data: CityOption[]) => {
         setCities(data);
         if (data.length) setCityId(data[0].id);
       })
@@ -44,8 +57,8 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
     // Fetch categories
     fetch(`${API_URL}/api/categories`)
       .then(res => res.json())
-      .then(data => {
-        const mapped = data.map((c: any) =>
+      .then((data: CategoryOption[]) => {
+        const mapped = data.map((c) =>
           c.name.includes("Co-working") || c.name === "Co Working"
             ? { ...c, name: "Co Working Space" }
             : c
@@ -63,20 +76,40 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
   };
 
   const submitSpot = async () => {
+    if (!isSignedIn) {
+      return setSubmitError("Please sign in before adding a spot.");
+    }
     if (!name || !area || !desc || !link || !cityId || categoryIds.length === 0) {
-      return alert("Please fill all required fields and pick at least one category.");
+      return setSubmitError("Please fill all required fields and pick at least one experience.");
     }
 
+    setSubmitError("");
+    setSubmitting(true);
+
     try {
+      const token = await getToken();
+      if (!token) {
+        setSubmitError("Authentication session expired. Please sign in again.");
+        return;
+      }
+
+      const clerkEmail = user?.primaryEmailAddress?.emailAddress || "";
+      const fallbackHandle = user?.username || "";
+      const rawHandle = handle.trim() || fallbackHandle;
+
       const res = await fetch(`${API_URL}/api/spots`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
         body: JSON.stringify({
           name, area, locationUrl: link, cityId,
           categoryId: categoryIds[0],
           categoryIds,
-          time, price, description: desc, submitterEmail: email,
-          submitterHandle: handle.trim() ? (handle.startsWith('@') ? handle.trim() : `@${handle.trim()}`) : "anonymous"
+          time, price, description: desc,
+          submitterEmail: clerkEmail,
+          submitterHandle: rawHandle ? (rawHandle.startsWith('@') ? rawHandle : `@${rawHandle}`) : "anonymous"
         })
       });
       if (res.ok) {
@@ -84,13 +117,57 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
         onSpotAdded?.();
         onBack();
       } else {
-        alert("Failed to submit.");
+        const err = await res.json().catch(() => ({}));
+        setSubmitError(err?.error || "Failed to submit spot.");
       }
     } catch (err) {
       console.error(err);
-      alert("Network error.");
+      setSubmitError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  if (!isLoaded) {
+    return (
+      <PageLayout>
+        <Breadcrumb items={[{ label: "← back", onClick: onBack }]} />
+        <div className="py-12 text-[14px] text-[#888]">Checking sign-in status...</div>
+      </PageLayout>
+    );
+  }
+
+  if (!isSignedIn) {
+    return (
+      <PageLayout>
+        <Breadcrumb items={[{ label: "← back", onClick: onBack }]} />
+        <PageHeader
+          icon="🔒"
+          title="Sign in to add a spot"
+          sub="You need an account to submit new places to BackdoorCity."
+        />
+
+        <div className="p-6 rounded-[12px] border border-[#333] bg-[#0a0a0a] space-y-5">
+          <p className="text-[14px] text-[#aaa] leading-relaxed">
+            Browsing, upvoting, and reading notes is open to everyone. Sign in or create an account to contribute new spots.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <SignInButton mode="modal">
+              <button className="px-5 py-2.5 rounded-[8px] bg-white text-black text-[13px] font-semibold hover:bg-[#eaeaea] transition-colors">
+                Sign in
+              </button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <button className="px-5 py-2.5 rounded-[8px] border border-[#333] bg-black text-white text-[13px] font-medium hover:border-[#666] transition-colors">
+                Create account
+              </button>
+            </SignUpButton>
+          </div>
+        </div>
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout>
@@ -101,27 +178,22 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
         <>
           <PageHeader icon="✏️" title="Add a spot" sub="Who's adding this?" />
 
-          {/* Email input commented out
-          <div className="p-4 rounded-[10px] border border-[#333] mb-3">
-            <div className="flex items-center gap-2.5 mb-1">
-              <span className="text-[16px] w-[20px] text-center">✉️</span>
-              <span className="text-[14px] font-medium text-white">Email</span>
+          <div className="flex items-center justify-between gap-2 p-3 rounded-[8px] border border-[#333] bg-[#0a0a0a] text-[13px] text-[#aaa] mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <UserButton />
+              <div className="truncate">
+                <div className="text-white font-medium truncate">
+                  {user?.fullName || user?.username || user?.primaryEmailAddress?.emailAddress}
+                </div>
+                <div className="text-[11px] text-[#666] truncate">
+                  {user?.primaryEmailAddress?.emailAddress}
+                </div>
+              </div>
             </div>
-
-            <div className="text-[13px] text-[#666] pl-[30px] leading-relaxed mb-3">
-              We just hold on to this briefly to prevent spam. (Verification disabled).
-            </div>
-
-            <div className="pl-[30px]">
-              <input
-                placeholder="your@email.com"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                className="w-full border border-[#333] rounded-[6px] py-1.5 px-2.5 text-[13px] bg-black text-white outline-none focus:border-[#666] font-sans"
-              />
-            </div>
+            <span className="text-[11px] px-2 py-0.5 rounded bg-[#161616] border border-[#2a2a2a] text-[#888] shrink-0">
+              Verified
+            </span>
           </div>
-          */}
 
           <div className="p-4 rounded-[10px] border border-[#333] mb-3">
             <div className="flex items-center gap-2.5 mb-1">
@@ -133,7 +205,7 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
             </div>
             <div className="pl-[30px]">
               <input
-                placeholder="@yourhandle"
+                placeholder={user?.username ? `@${user.username}` : "@yourhandle"}
                 value={handle}
                 onChange={e => setHandle(e.target.value)}
                 className="w-full border border-[#333] rounded-[6px] py-1.5 px-2.5 text-[13px] bg-black text-white outline-none focus:border-[#666] font-sans"
@@ -156,7 +228,9 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
 
           <div className="flex items-center gap-2 p-2.5 rounded-[6px] border border-[#333] bg-[#111] text-[13px] text-[#888] mb-4">
             <div className="w-2 h-2 rounded-full bg-white" />
-            <span>Adding as {handle || "anonymous"}</span>
+            <span>
+              Adding as {handle.trim() || (user?.username ? `@${user.username}` : user?.primaryEmailAddress?.emailAddress || "signed-in user")}
+            </span>
           </div>
 
           <div className="w-full flex flex-col gap-4 mb-4">
@@ -237,12 +311,18 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
             </div>
           </div>
 
+          {submitError && (
+            <div className="text-[13px] text-red-400 border border-red-400/30 bg-red-400/5 rounded-[6px] px-3 py-2 mb-4">
+              {submitError}
+            </div>
+          )}
+
           <div className="mt-6 flex gap-2">
-            <button onClick={onBack} className="text-[13px] px-3.5 py-1.5 rounded-[6px] border border-[#52525b] bg-black text-white hover:bg-[#111] font-sans">
+            <button onClick={onBack} disabled={submitting} className="text-[13px] px-3.5 py-1.5 rounded-[6px] border border-[#52525b] bg-black text-white hover:bg-[#111] font-sans disabled:opacity-50">
               Cancel
             </button>
-            <button onClick={submitSpot} className="text-[13px] px-3.5 py-1.5 rounded-[6px] bg-white text-black font-medium hover:opacity-85 font-sans">
-              Submit spot
+            <button onClick={submitSpot} disabled={submitting} className="text-[13px] px-3.5 py-1.5 rounded-[6px] bg-white text-black font-medium hover:opacity-85 font-sans disabled:opacity-50">
+              {submitting ? "Submitting..." : "Submit spot"}
             </button>
           </div>
         </>

@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { PrismaClient } from '@prisma/client';
 import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { createClerkClient, verifyToken } from '@clerk/backend';
 
 dotenv.config();
 
@@ -229,11 +230,54 @@ app.get('/api/feed', async (req, res) => {
   }
 });
 
-// Create a new spot
+// Create a new spot (requires signed-in Clerk session)
 app.post('/api/spots', async (req, res) => {
   try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+
+    if (!token) {
+      return res.status(401).json({ error: 'Sign in required to add a spot.' });
+    }
+
+    const clerkSecretKey = process.env.CLERK_SECRET_KEY;
+    const clerkJwtKey = process.env.CLERK_JWT_KEY;
+
+    if (!clerkSecretKey && !clerkJwtKey) {
+      return res.status(500).json({ error: 'Authentication is not configured on the server (missing CLERK_SECRET_KEY).' });
+    }
+
+    let verifiedPayload: any;
+    try {
+      verifiedPayload = await verifyToken(token, {
+        secretKey: clerkSecretKey,
+        jwtKey: clerkJwtKey,
+      });
+    } catch (authError) {
+      console.warn('Clerk token verification failed:', authError);
+      return res.status(401).json({ error: 'Invalid or expired session. Please sign in again.' });
+    }
+
     const { name, area, locationUrl, cityId, categoryId, categoryIds, time, price, description, submitterEmail, submitterHandle } = req.body;
-    // OTP verification would hypothetically happen before this step
+
+    let verifiedEmail = typeof submitterEmail === 'string' && submitterEmail.trim()
+      ? submitterEmail.trim()
+      : '';
+
+    if (clerkSecretKey && verifiedPayload?.sub) {
+      try {
+        const clerk = createClerkClient({ secretKey: clerkSecretKey });
+        const clerkUser = await clerk.users.getUser(String(verifiedPayload.sub));
+        const primaryEmail =
+          clerkUser.emailAddresses.find((e) => e.id === clerkUser.primaryEmailAddressId)?.emailAddress ||
+          clerkUser.emailAddresses[0]?.emailAddress;
+        if (primaryEmail) {
+          verifiedEmail = primaryEmail;
+        }
+      } catch (userErr) {
+        console.warn('Could not fetch Clerk user profile, falling back to payload:', userErr);
+      }
+    }
 
     const resolvedCategoryIds = normalizeCategoryIds(categoryIds, categoryId);
     if (resolvedCategoryIds.length === 0) {
@@ -253,7 +297,7 @@ app.post('/api/spots', async (req, res) => {
         time,
         price,
         description,
-        submitterEmail: submitterEmail || 'anonymous@example.com',
+        submitterEmail: verifiedEmail || String(verifiedPayload?.sub || 'authenticated-user'),
         submitterHandle: submitterHandle || 'anonymous',
         verified: false,
         tags: []
