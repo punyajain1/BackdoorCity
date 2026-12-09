@@ -1,0 +1,3092 @@
+{
+  "title": "BackdoorCity | Combined Discovery Dataset",
+  "lastVerified": "2026-12-09",
+  "timezone": "Asia/Kolkata",
+  "counts": {
+    "totalItems": 62,
+    "reviewCandidates": 20,
+    "incompleteDiscoveries": 29,
+    "editorialFallback": 7,
+    "gediRoutes": 6,
+    "festiveItems": 10,
+    "creatorLinked": 14,
+    "hasLocationUrl": 58,
+    "hasPrice": 29,
+    "hasHours": 44
+  },
+  "sources": [
+    "backdoorcity-instagram-discovery-2026-12-09.json",
+    "backdoorcity-delhi-ncr-discovery.json"
+  ],
+  "methodology": {
+    "scope": "44 locations and six routes. Deduplicated by place/branch against the previous Christmas batches in this chat, not against the live database.",
+    "pricing": "Restaurant tiers use the listed two-person price divided by two when available. For selected attractions the tier reflects adult admission only. Optional extras are excluded.",
+    "social": "Creator attribution is from public indexed post metadata or Noidagram’s own reel index. Counts are snapshots, not live views or a rank. No nonpublic content was accessed.",
+    "maps": "Links distinguish exact matched place IDs from Google Maps name/address searches. Routes are suggestions, not checked for live access.",
+    "import": "No database IDs were generated; no changes were made. Map city and category names to live enums before any import. Editorial records have no Instagram attribution."
+  },
+  "popularityNote": "Snapshot counts are not current Instagram counts. Reel views, shares and saves were not verified. Compare snapshots cautiously; post ages differ. Engagement is a discovery cue, not a condition for import.",
+  "profileCoverage": [
+    {
+      "handle": "@sodelhi",
+      "access": "Instagram sign-in in browser; public indexed post metadata available",
+      "outcome": "One named candidate and duplicate mention of Christmas Earth Mela."
+    },
+    {
+      "handle": "@lbbdelhincr",
+      "access": "Profile not readable through web search",
+      "outcome": "LBB editorial pages surfaced, but no usable 2026 Instagram post attribution for the retained records."
+    },
+    {
+      "handle": "@delhifoodwalks",
+      "access": "Profile not readable through web search",
+      "outcome": "No qualifying current festive Instagram post was verifiable."
+    },
+    {
+      "handle": "@dfordelhi",
+      "access": "Profile not readable through web search; public indexed post metadata available",
+      "outcome": "One named candidate. Other indexed roundup captions lacked verifiable venue names."
+    },
+    {
+      "handle": "@curly.tales",
+      "access": "Profile not readable through web search",
+      "outcome": "No qualifying current Delhi NCR festive Instagram post was verifiable."
+    },
+    {
+      "handle": "@too_much_on_my_plate",
+      "access": "Public indexed post metadata only",
+      "outcome": "One supplementary Café Neobaa candidate; creator-wide audience not verified."
+    }
+  ],
+  "spots": [
+    {
+      "name": "Bim’s Coffee Club",
+      "area": "South Extension II",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Look for the rear entrance on Block C for a coffee date away from the main market frontage.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Bim's%20Coffee%20Club%2C%20rear%20entry%2C%20C-10%2C%20South%20Extension%20II%2C%20Block%20C%2C%20New%20Delhi%2C%20Delhi%20110049%2C%20India&query_place_id=ChIJ0SzL1rbjDDkRftJKBcvbbfY",
+      "time": "Tue, Wed, Thu, Fri, Sat, Sun 10:00-22:00",
+      "price": "₹₹ 200–700",
+      "submitterHandle": "@dfordelhi",
+      "tags": [
+        "specialty coffee",
+        "café date"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/De_Kj6ROohp/",
+      "postedAt": "2026-10-27",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/bims-coffee-club-south-extension-2-new-delhi",
+        "https://www.google.com/maps/search/?api=1&query=Bim's%20Coffee%20Club%2C%20rear%20entry%2C%20C-10%2C%20South%20Extension%20II%2C%20Block%20C%2C%20New%20Delhi%2C%20Delhi%20110049%2C%20India&query_place_id=ChIJ0SzL1rbjDDkRftJKBcvbbfY",
+        "https://imginn.com/p/De_Kj6ROohp/"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": "Monday hours not listed.",
+      "address": "rear entry, C-10, South Extension II, Block C, New Delhi, Delhi 110049, India",
+      "priceBasis": "Listed ₹1000 for two; approximate ₹500 per person, before extras.",
+      "pricePerPersonEstimateINR": 500,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/De_Kj6ROohp/",
+      "engagement": {
+        "likes": 364,
+        "comments": 14,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Plum Coffee & Cocktails",
+      "area": "Connaught Place, N Block",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Drinks?",
+      "categories": [
+        "Drinks?",
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Start with coffee in the pastel dining room, or try the popcorn martini on an evening visit.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Plum%20Coffee%20and%20Cocktails%2C%201st%20Floor%2C%20N%20Block%2C%2086%2C%20Connaught%20Cir%2C%20Block%20N%2C%20Connaught%20Place%20N%20Block%2C%2086%2C%20Connaught%20Cir%2C%20Connaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India",
+      "time": "Daily 12:00–01:00 (next day)",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": "@dfordelhi",
+      "tags": [
+        "cocktails",
+        "coffee",
+        "Connaught Place"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/DgpFwbrSiM-/",
+      "postedAt": "2026-12-07",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://plumcoffeeandcocktails.com/outlet/connaught-place-new-delhi",
+        "https://www.google.com/maps/search/?api=1&query=Plum%20Coffee%20and%20Cocktails%2C%201st%20Floor%2C%20N%20Block%2C%2086%2C%20Connaught%20Cir%2C%20Block%20N%2C%20Connaught%20Place%20N%20Block%2C%2086%2C%20Connaught%20Cir%2C%20Connaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India",
+        "https://imginn.com/p/DgpFwbrSiM-/"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "1st Floor, N Block, 86, Connaught Cir, Block N, Connaught Place N Block, 86, Connaught Cir, Connaught Place, New Delhi, Delhi 110001, India",
+      "priceBasis": "Listed ₹2000 for two; approximate ₹1000 per person, before extras.",
+      "pricePerPersonEstimateINR": 1000,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/DgpFwbrSiM-/",
+      "engagement": {
+        "likes": 139,
+        "comments": 6,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Kaiseki",
+      "area": "Humayunpur, Safdarjung Enclave",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Look for the Japanese-inspired dining room tucked into Humayunpur. Make it a sit-down outing rather than a quick stop.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Kaiseki%2C%20Humayunpur%2C%20Safdarjung%20Enclave%2C%20New%20Delhi%2C%20Delhi%20110029%2C%20India&query_place_id=ChIJMbYAjyMdDTkRGTT2eJWWWSk",
+      "time": "Daily 14:00-23:30",
+      "price": "₹₹ 200–700",
+      "submitterHandle": "@dfordelhi",
+      "tags": [
+        "Japanese-inspired dining",
+        "Humayunpur"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/DevdFI2tN83/",
+      "postedAt": "2026-10-21",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.swiggy.com/restaurants/delhi/safdarjung-enclave/kaiseki-1454302/dineout",
+        "https://www.google.com/maps/search/?api=1&query=Kaiseki%2C%20Humayunpur%2C%20Safdarjung%20Enclave%2C%20New%20Delhi%2C%20Delhi%20110029%2C%20India&query_place_id=ChIJMbYAjyMdDTkRGTT2eJWWWSk",
+        "https://imginn.com/p/DevdFI2tN83/"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": "₹650–800 for two across two listings; both give the same per-person tier.",
+      "address": "Humayunpur, Safdarjung Enclave, New Delhi, Delhi 110029, India",
+      "priceBasis": "Listed ₹800 for two; approximate ₹400 per person, before extras.",
+      "pricePerPersonEstimateINR": 400,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/DevdFI2tN83/",
+      "engagement": {
+        "likes": 1411,
+        "comments": 15,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Breakin’ Brew — Dwarka",
+      "area": "Sector 12, Dwarka",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Visit the Dwarka branch for its lab-themed booths and café menu. The opening offer in the October post is not assumed to be current.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Breakin%E2%80%99%20Brew%2C%201st%20Floor%2C%20City%20Centre%20II%2C%20F-107%2C%20Pocket%208%2C%20Block%20B%2C%20Sector%2012%20Dwarka%2C%20Dwarka%2C%20Delhi%2C%20110078%2C%20India&query_place_id=ChIJEWoB8UcbDTkRg0N2iNUrY1w",
+      "time": "Daily 12:00-23:45",
+      "price": "₹₹ 200–700",
+      "submitterHandle": "@dfordelhi",
+      "tags": [
+        "themed café",
+        "Dwarka",
+        "coffee"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/DewacO4uRhR/",
+      "postedAt": "2026-10-21",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.swiggy.com/restaurants/delhi/dwarka/breakin-brew-1458332/dineout",
+        "https://www.google.com/maps/search/?api=1&query=Breakin%E2%80%99%20Brew%2C%201st%20Floor%2C%20City%20Centre%20II%2C%20F-107%2C%20Pocket%208%2C%20Block%20B%2C%20Sector%2012%20Dwarka%2C%20Dwarka%2C%20Delhi%2C%20110078%2C%20India&query_place_id=ChIJEWoB8UcbDTkRg0N2iNUrY1w",
+        "https://imginn.com/p/DewacO4uRhR/"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "1st Floor, City Centre II, F-107, Pocket 8, Block B, Sector 12 Dwarka, Dwarka, Delhi, 110078, India",
+      "priceBasis": "Listed ₹800 for two; approximate ₹400 per person, before extras.",
+      "pricePerPersonEstimateINR": 400,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/DewacO4uRhR/",
+      "engagement": {
+        "likes": 287,
+        "comments": 14,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "AMA Cafe",
+      "area": "Majnu ka Tilla",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Go for Himalayan coffee and a slow breakfast before walking through the lanes of Majnu ka Tilla.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=AMA%20Cafe%20%7C%20Majnu%20Ka%20Tilla%2C%20House%20no.%206%2C%201st%20Floor%2C%20New%20Aruna%20Colony%2C%20Majnu-ka-tilla%2C%20New%20Aruna%20Nagar%2C%20New%20Delhi%2C%20Delhi%2C%20110054%2C%20India",
+      "time": "Daily 07:30–22:30",
+      "price": "₹₹ 200–700",
+      "submitterHandle": null,
+      "tags": [
+        "breakfast",
+        "Himalayan coffee",
+        "lanes"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://amacafe.co/",
+        "https://www.district.in/dining/ncr/ama-cafe-majnu-ka-tila",
+        "https://www.google.com/maps/search/?api=1&query=AMA%20Cafe%20%7C%20Majnu%20Ka%20Tilla%2C%20House%20no.%206%2C%201st%20Floor%2C%20New%20Aruna%20Colony%2C%20Majnu-ka-tilla%2C%20New%20Aruna%20Nagar%2C%20New%20Delhi%2C%20Delhi%2C%20110054%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "House no. 6, 1st Floor, New Aruna Colony, Majnu-ka-tilla, New Aruna Nagar, New Delhi, Delhi, 110054, India",
+      "priceBasis": "Listed ₹1200 for two; approximate ₹600 per person, before extras.",
+      "pricePerPersonEstimateINR": 600,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Jugmug Thela",
+      "area": "Champa Gali, Saidulajab",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Stop for spiced chai or coffee after a walk through the lane off Westend Marg.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Jugmug%20Thela%2C%20Shed%234%2C%20Khasra%23258%20Westend%20Marg%2C%20Lane%233%2C%20behind%20Kuldeep%20House%2C%20Saiyad%20ul%20Ajaib%2C%20New%20Delhi%2C%20Delhi%20110030%2C%20India",
+      "time": "Daily 11:00–23:00",
+      "price": "₹₹ 200–700",
+      "submitterHandle": null,
+      "tags": [
+        "chai",
+        "Champa Gali",
+        "coffee date"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://jugmugthela.com/contact-us/",
+        "https://www.district.in/dining/ncr/jugmug-thela-saket-new-delhi",
+        "https://www.google.com/maps/search/?api=1&query=Jugmug%20Thela%2C%20Shed%234%2C%20Khasra%23258%20Westend%20Marg%2C%20Lane%233%2C%20behind%20Kuldeep%20House%2C%20Saiyad%20ul%20Ajaib%2C%20New%20Delhi%2C%20Delhi%20110030%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "Shed#4, Khasra#258 Westend Marg, Lane#3, behind Kuldeep House, Saiyad ul Ajaib, New Delhi, Delhi 110030, India",
+      "priceBasis": "Listed ₹1000 for two; approximate ₹500 per person, before extras.",
+      "pricePerPersonEstimateINR": 500,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Leo’s Artisan Pizza",
+      "area": "Basant Lok, Vasant Vihar",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Share a pizza at the Basant Lok branch and make the market your coffee stop afterward.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Leo%E2%80%99s%20Artisan%20Pizza%2C%2028%2C%20Basant%20Lok%2C%20Vasant%20Vihar%2C%20New%20Delhi%2C%20Delhi%20110057%2C%20India",
+      "time": "Daily 12:00-23:45",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "pizza",
+        "Basant Lok",
+        "dinner"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/leos-vasant-vihar-new-delhi",
+        "https://www.google.com/maps/search/?api=1&query=Leo%E2%80%99s%20Artisan%20Pizza%2C%2028%2C%20Basant%20Lok%2C%20Vasant%20Vihar%2C%20New%20Delhi%2C%20Delhi%20110057%2C%20India"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "28, Basant Lok, Vasant Vihar, New Delhi, Delhi 110057, India",
+      "priceBasis": "Listed ₹1900 for two; approximate ₹950 per person, before extras.",
+      "pricePerPersonEstimateINR": 950,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Sunder Nursery",
+      "area": "Nizamuddin",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Walk past restored garden tombs and shaded paths near Humayun’s Tomb. Check the park’s seasonal gate hours before heading out.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Sunder%20Nursery%2C%20Bharat%20Scouts%20and%20Guides%20Marg%2C%20opposite%20Humayun%20Tomb%20Park%2C%20Nizamuddin%2C%20Hazrat%20Nizamuddin%2C%20National%20Zoological%20Park%2C%20Sundar%20Nagar%2C%20New%20Delhi%2C%20Delhi%20110013%2C%20India&query_place_id=ChIJ1dKqABzjDDkRguxsdYzFDlw",
+      "time": "07:00–22:00; last entry 21:00 (current season)",
+      "price": "₹ under 200",
+      "submitterHandle": null,
+      "tags": [
+        "heritage gardens",
+        "picnic",
+        "walk"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.sundernursery.org/visit-the-park.php",
+        "https://www.google.com/maps/search/?api=1&query=Sunder%20Nursery%2C%20Bharat%20Scouts%20and%20Guides%20Marg%2C%20opposite%20Humayun%20Tomb%20Park%2C%20Nizamuddin%2C%20Hazrat%20Nizamuddin%2C%20National%20Zoological%20Park%2C%20Sundar%20Nagar%2C%20New%20Delhi%2C%20Delhi%20110013%2C%20India&query_place_id=ChIJ1dKqABzjDDkRguxsdYzFDlw"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "Bharat Scouts and Guides Marg, opposite Humayun Tomb Park, Nizamuddin, Hazrat Nizamuddin, National Zoological Park, Sundar Nagar, New Delhi, Delhi 110013, India",
+      "priceBasis": "Standard domestic adult admission only: ₹50; not an outing budget.",
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": 50,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Lodhi Art District",
+      "area": "Lodhi Colony",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Walk the residential blocks between Khanna Market and Meharchand Market to see large-scale murals.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Lodhi%20Art%20District%2C%2018%2C%20Lodhi%20Rd%2C%20Gokalpuri%2C%20Institutional%20Area%2C%20Lodi%20Colony%2C%20New%20Delhi%2C%20Delhi%20110003%2C%20India&query_place_id=ChIJ97wSOBXjDDkRPosD18Remp0",
+      "time": "Public streets; daylight recommended",
+      "price": "Free",
+      "submitterHandle": null,
+      "tags": [
+        "street art",
+        "photowalk",
+        "free"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.st-artindia.org/initiatives-item/lodhi-art-district",
+        "https://www.google.com/maps/search/?api=1&query=Lodhi%20Art%20District%2C%2018%2C%20Lodhi%20Rd%2C%20Gokalpuri%2C%20Institutional%20Area%2C%20Lodi%20Colony%2C%20New%20Delhi%2C%20Delhi%20110003%2C%20India&query_place_id=ChIJ97wSOBXjDDkRPosD18Remp0"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": "Free to walk the public streets.",
+      "address": "18, Lodhi Rd, Gokalpuri, Institutional Area, Lodi Colony, New Delhi, Delhi 110003, India",
+      "priceBasis": "No admission charge; purchases optional.",
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Cafe Wink — Noida",
+      "area": "Sector 144, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Go for a slow brunch or coffee at the Sector 144 branch near Embassy Oxygen Business Park.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Cafe%20Wink%20%7C%20Noida%2C%20CM%20-%2090%2C%20near%20Oxygen%20Embassy%20Business%20Park%2C%20Sector%20144%2C%20Noida%2C%20Uttar%20Pradesh%20201304%2C%20India&query_place_id=ChIJ2yF_ClPpDDkRL6IJYVLPPI4",
+      "time": "Daily 12:00-23:00",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": "@goodtimeswitharyan",
+      "tags": [
+        "brunch",
+        "coffee date",
+        "expressway"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/Df1NxamTmcu/",
+      "postedAt": "2026-11-17",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/cafe-wink-2-shahdara-noida",
+        "https://www.google.com/maps/search/?api=1&query=Cafe%20Wink%20%7C%20Noida%2C%20CM%20-%2090%2C%20near%20Oxygen%20Embassy%20Business%20Park%2C%20Sector%20144%2C%20Noida%2C%20Uttar%20Pradesh%20201304%2C%20India&query_place_id=ChIJ2yF_ClPpDDkRL6IJYVLPPI4",
+        "https://imginn.com/p/Df1NxamTmcu/"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "CM - 90, near Oxygen Embassy Business Park, Sector 144, Noida, Uttar Pradesh 201304, India",
+      "priceBasis": "Listed ₹2200 for two; approximate ₹1100 per person, before extras.",
+      "pricePerPersonEstimateINR": 1100,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/Df1NxamTmcu/",
+      "engagement": {
+        "likes": 665,
+        "comments": 45,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Theos — Sector 41",
+      "area": "Aghapur, Sector 41, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Coffee"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Stop at the bakery for a pastry or order its cream-cheese and garlic croissant if you want something savoury.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=THEOS%20SECTOR%2041%20NOIDA%2C%20Dynamic%20House%2C%20A-1%2C%20Dadri%20Main%20Rd%2C%20opp.%20HP%20Petrol%20Pump%2C%20Aghapur%2C%20Sector%2041%2C%20Noida%2C%20Uttar%20Pradesh%20201303%2C%20India",
+      "time": "Daily 09:00-23:30",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "bakery",
+        "pastries",
+        "croissant"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/theos-sector-41-noida",
+        "https://www.google.com/maps/search/?api=1&query=THEOS%20SECTOR%2041%20NOIDA%2C%20Dynamic%20House%2C%20A-1%2C%20Dadri%20Main%20Rd%2C%20opp.%20HP%20Petrol%20Pump%2C%20Aghapur%2C%20Sector%2041%2C%20Noida%2C%20Uttar%20Pradesh%20201303%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "Dynamic House, A-1, Dadri Main Rd, opp. HP Petrol Pump, Aghapur, Sector 41, Noida, Uttar Pradesh 201303, India",
+      "priceBasis": "Listed ₹1800 for two; approximate ₹900 per person, before extras.",
+      "pricePerPersonEstimateINR": 900,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Burma Burma — Mall of India",
+      "area": "Sector 18, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Try Burmese tea-leaf salad or khao suey at this vegetarian restaurant and tea room.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Burma%20Burma%20Restaurant%20%26%20Tea%20Room%2C%20Dlf%20Mall%20Of%20India%2C%20Pocket%20L%2C%20Sector%2018%2C%20Noida%2C%20Uttar%20Pradesh%20201301%2C%20India&query_place_id=ChIJuYunN0XlDDkRLykm-0_PzwM",
+      "time": "Mon–Fri 12:30–16:00 and 18:30–22:30; Sat–Sun 12:30–22:30",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "Burmese",
+        "vegetarian",
+        "tea room"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://burmaburma.in/noida",
+        "https://www.district.in/dining/ncr/burma-burma-noida-sector-18-noida",
+        "https://www.google.com/maps/search/?api=1&query=Burma%20Burma%20Restaurant%20%26%20Tea%20Room%2C%20Dlf%20Mall%20Of%20India%2C%20Pocket%20L%2C%20Sector%2018%2C%20Noida%2C%20Uttar%20Pradesh%20201301%2C%20India&query_place_id=ChIJuYunN0XlDDkRLykm-0_PzwM"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "Dlf Mall Of India, Pocket L, Sector 18, Noida, Uttar Pradesh 201301, India",
+      "priceBasis": "Listed ₹2000 for two; approximate ₹1000 per person, before extras.",
+      "pricePerPersonEstimateINR": 1000,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Greenr Cafe — 32nd Avenue",
+      "area": "Sector 15 Part II, Gurugram",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Order a plant-based meal in the 32nd Avenue courtyard precinct, then walk the arcade.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Greenr%20Cafe%2C%2032nd%20Avenue%20B-Block%2C%20Sector%2015%20Part%202%2C%20Sector%2015%2C%20Gurugram%2C%20Haryana%20122001%2C%20India",
+      "time": "Daily 12:30-21:45",
+      "price": "₹₹ 200–700",
+      "submitterHandle": null,
+      "tags": [
+        "plant-based",
+        "lunch",
+        "32nd Avenue"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.swiggy.com/restaurants/gurgaon/32nd-avenue/greenr-cafe-297571/dineout",
+        "https://www.google.com/maps/search/?api=1&query=Greenr%20Cafe%2C%2032nd%20Avenue%20B-Block%2C%20Sector%2015%20Part%202%2C%20Sector%2015%2C%20Gurugram%2C%20Haryana%20122001%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "32nd Avenue B-Block, Sector 15 Part 2, Sector 15, Gurugram, Haryana 122001, India",
+      "priceBasis": "Listed ₹1200 for two; approximate ₹600 per person, before extras.",
+      "pricePerPersonEstimateINR": 600,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Hamoni Café",
+      "area": "Carterpuri, Sector 23A",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Pick the café if you want coffee with a view over the driving range rather than another mall outing.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Hamoni%20Caf%C3%A9%2C%20near%20NCU%20College%2C%20Cartarpuri%20Alias%20Daulatpur%20Nas%2C%20Carterpuri%20Village%2C%20Sector%2023A%2C%20Gurugram%2C%20Haryana%20122017%2C%20India",
+      "time": "Mon 13:00-23:00; Tue, Wed, Thu, Fri, Sat, Sun 09:00-23:00",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "driving range",
+        "outdoor café",
+        "coffee"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/hamoni-cafe-by-the-greens-sector-23-gurgaon",
+        "https://www.google.com/maps/search/?api=1&query=Hamoni%20Caf%C3%A9%2C%20near%20NCU%20College%2C%20Cartarpuri%20Alias%20Daulatpur%20Nas%2C%20Carterpuri%20Village%2C%20Sector%2023A%2C%20Gurugram%2C%20Haryana%20122017%2C%20India"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "near NCU College, Cartarpuri Alias Daulatpur Nas, Carterpuri Village, Sector 23A, Gurugram, Haryana 122017, India",
+      "priceBasis": "Listed ₹1500 for two; approximate ₹750 per person, before extras.",
+      "pricePerPersonEstimateINR": 750,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Comorin",
+      "area": "Two Horizon Center, Golf Course Road",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Drinks?",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Try Indian comfort dishes reworked as small plates, with a separate cocktail menu if you are not driving.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Comorin%2C%20101%2C%20First%20Floor%2C%20Two%20Horizon%20Center%2C%20DLF%20Phase%205%2C%20Sector%2043%2C%20Gurugram%2C%20Haryana%20122009%2C%20India",
+      "time": "Mon, Tue, Wed, Thu, Sun 12:00-00:00; Fri, Sat 12:00-01:00",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "Indian small plates",
+        "Golf Course Road",
+        "cocktails"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://comorin.in/",
+        "https://www.district.in/dining/ncr/comorin-golf-course-road",
+        "https://www.google.com/maps/search/?api=1&query=Comorin%2C%20101%2C%20First%20Floor%2C%20Two%20Horizon%20Center%2C%20DLF%20Phase%205%2C%20Sector%2043%2C%20Gurugram%2C%20Haryana%20122009%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "101, First Floor, Two Horizon Center, DLF Phase 5, Sector 43, Gurugram, Haryana 122009, India",
+      "priceBasis": "Listed ₹3000 for two; approximate ₹1500 per person, before extras.",
+      "pricePerPersonEstimateINR": 1500,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Cocktails & Dreams Speakeasy",
+      "area": "Sector 15 Part II market",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Drinks?",
+      "categories": [
+        "Drinks?",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Head to the Sector 15 market for a speakeasy-style drink stop away from the CyberHub circuit.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Cocktails%20and%20Dreams%20Speakeasy%2C%20SCO%20-23%2C%20Sector%2015%20Part%202%2C%20Market%2C%20Gurugram%2C%20Haryana%20122001%2C%20India&query_place_id=ChIJIbYc908YDTkRT6nYkAzAAzc",
+      "time": "Mon, Tue, Wed, Thu, Fri 16:00-00:00; Sat, Sun 13:00-00:00",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "cocktails",
+        "speakeasy",
+        "Sector 15"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.cnd-speakeasy.com/contact-us/",
+        "https://www.district.in/dining/ncr/cocktails-dreams-speakeasy-sector-15",
+        "https://www.google.com/maps/search/?api=1&query=Cocktails%20and%20Dreams%20Speakeasy%2C%20SCO%20-23%2C%20Sector%2015%20Part%202%2C%20Market%2C%20Gurugram%2C%20Haryana%20122001%2C%20India&query_place_id=ChIJIbYc908YDTkRT6nYkAzAAzc"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "SCO -23, Sector 15 Part 2, Market, Gurugram, Haryana 122001, India",
+      "priceBasis": "Listed ₹3000 for two; approximate ₹1500 per person, before extras.",
+      "pricePerPersonEstimateINR": 1500,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Museo Camera",
+      "area": "Sector 28, DLF Phase IV",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Spend an afternoon with vintage cameras and exhibitions on how photographs were made and shown.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Museo%20Camera%20Centre%20for%20the%20Photographic%20Arts%2C%20Shri%20Ganesh%20Mandir%20Marg%2C%20Sector%2028%2C%20DLF%20Phase%20IV%2C%20Gurugram%2C%20Haryana%20122009%2C%20India",
+      "time": "Tue–Sun 11:00–19:00; Mon closed",
+      "price": "₹₹ 200–700",
+      "submitterHandle": null,
+      "tags": [
+        "photography",
+        "museum",
+        "indoor"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.museocamera.org/visits",
+        "https://www.google.com/maps/search/?api=1&query=Museo%20Camera%20Centre%20for%20the%20Photographic%20Arts%2C%20Shri%20Ganesh%20Mandir%20Marg%2C%20Sector%2028%2C%20DLF%20Phase%20IV%2C%20Gurugram%2C%20Haryana%20122009%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "Shri Ganesh Mandir Marg, Sector 28, DLF Phase IV, Gurugram, Haryana 122009, India",
+      "priceBasis": "Standard domestic adult admission only: ₹200; not an outing budget.",
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": 200,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Heritage Transport Museum",
+      "area": "Tauru, Nuh district (Manesar side)",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Make a drive out for vintage vehicles and displays on the history of transport in India.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Heritage%20Transport%20Museum%2C%20Bilaspur%20-%20Taoru%20Road%20(Major%20District%20Road%20132%20Off%20NH%208%20(Bilaspur%2C%20Heritage%20Museum%20Rd%2C%20Chowk%2C%20Tauru%2C%20Haryana%20122105%2C%20India",
+      "time": "Tue, Wed, Thu, Fri, Sat, Sun 10:00-19:00",
+      "price": "₹₹ 200–700",
+      "submitterHandle": null,
+      "tags": [
+        "vintage cars",
+        "museum",
+        "day drive"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.heritagetransportmuseum.org/ticket",
+        "https://www.google.com/maps/search/?api=1&query=Heritage%20Transport%20Museum%2C%20Bilaspur%20-%20Taoru%20Road%20(Major%20District%20Road%20132%20Off%20NH%208%20(Bilaspur%2C%20Heritage%20Museum%20Rd%2C%20Chowk%2C%20Tauru%2C%20Haryana%20122105%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": "The museum is in Tauru on the Manesar side, not central Gurugram.",
+      "address": "Bilaspur - Taoru Road (Major District Road 132 Off NH 8 (Bilaspur, Heritage Museum Rd, Chowk, Tauru, Haryana 122105, India",
+      "priceBasis": "Standard domestic adult admission only: ₹500; not an outing budget.",
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": 500,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "National Rail Museum",
+      "area": "Chanakyapuri",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Walk between historic locomotives and carriages in the outdoor collection. Check current ride options separately.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=National%20Rail%20Museum%2C%20Shanti%20Path%2C%20Chanakyapuri%2C%20New%20Delhi",
+      "time": "Tue–Sun 10:00–17:00; last entry 16:30",
+      "price": "₹ under 200",
+      "submitterHandle": null,
+      "tags": [
+        "trains",
+        "museum",
+        "family"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.nrmindia.org/whereWhen",
+        "https://www.nrmindia.org/contactus",
+        "https://shop.museumsofindia.org/node/361",
+        "https://www.google.com/maps/search/?api=1&query=National%20Rail%20Museum%2C%20Shanti%20Path%2C%20Chanakyapuri%2C%20New%20Delhi"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "National Rail Museum, Shanti Path, Chanakyapuri, New Delhi",
+      "priceBasis": "Domestic adult admission: ₹50 weekdays, ₹100 weekends and government holidays; rides extra.",
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "The Haven Coffee House",
+      "area": "GT 40, Sector 117, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Try specialty coffee at the newer Sector 117 location. The old Sector 75 listing is not the branch to visit.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=The%20Haven%20Coffee%20House%2C%20GT%2040%2C%20Sector%20117%2C%20Noida%2C%20Uttar%20Pradesh%20201316%2C%20India&query_place_id=ChIJt5qV7GDvDDkRF55bQLFDMJk",
+      "time": "Tue–Sat 10:00–22:30; Sun 13:00–22:30; Mon closed",
+      "price": "₹₹ 200–700",
+      "submitterHandle": null,
+      "tags": [
+        "specialty coffee",
+        "quiet café",
+        "Sector 117"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.swiggy.com/dineout/Noida/Sector-117",
+        "https://www.district.in/dining/ncr/the-haven-international-coffee-house-1-sector-72-noida",
+        "https://www.thehaveninternational.com/visit.html",
+        "https://www.google.com/maps/search/?api=1&query=The%20Haven%20Coffee%20House%2C%20GT%2040%2C%20Sector%20117%2C%20Noida%2C%20Uttar%20Pradesh%20201316%2C%20India&query_place_id=ChIJt5qV7GDvDDkRF55bQLFDMJk"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [],
+      "editorialNotes": null,
+      "address": "GT 40, Sector 117, Noida, Uttar Pradesh 201316, India",
+      "priceBasis": "Listed ₹700–1,300 for two across two booking services, roughly ₹350–650 per person.",
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "reviewCandidates"
+    },
+    {
+      "name": "Coffee Under Palms",
+      "area": "Vasant Kunj",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "An open-air café with palm-lined seating for a long coffee catch-up after dinner.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Coffee%20Under%20Palms%20(CUP)%2C%20Oasis%20Bhawan%20Local%20Shopping%20Complex%2C%20Plot%2011%2C%20opposite%20Delhi%20Jal%20Board%20Road%2C%20Pocket%207%2C%20Sector%2081%2C%20Vasant%20Kunj%2C%20New%20Delhi%2C%20Delhi%20110070%2C%20India&query_place_id=ChIJJ3nr7WQfDTkRPypANxhm-BI",
+      "time": "Daily 09:00–00:00",
+      "price": null,
+      "submitterHandle": "@dfordelhi",
+      "tags": [
+        "outdoor seating",
+        "late coffee",
+        "Vasant Kunj"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/DfuUGxfRoQB/",
+      "postedAt": "2026-11-14",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://coffeeunderpalms.in/",
+        "https://www.google.com/maps/search/?api=1&query=Coffee%20Under%20Palms%20(CUP)%2C%20Oasis%20Bhawan%20Local%20Shopping%20Complex%2C%20Plot%2011%2C%20opposite%20Delhi%20Jal%20Board%20Road%2C%20Pocket%207%2C%20Sector%2081%2C%20Vasant%20Kunj%2C%20New%20Delhi%2C%20Delhi%20110070%2C%20India&query_place_id=ChIJJ3nr7WQfDTkRPypANxhm-BI",
+        "https://imginn.com/p/DfuUGxfRoQB/"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": "The café homepage lists midnight; the creator’s older post mentions 4 am.",
+      "address": "Oasis Bhawan Local Shopping Complex, Plot 11, opposite Delhi Jal Board Road, Pocket 7, Sector 81, Vasant Kunj, New Delhi, Delhi 110070, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/DfuUGxfRoQB/",
+      "engagement": {
+        "likes": 323,
+        "comments": 11,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Falafel Guys — Meharchand Market",
+      "area": "Meharchand Market, Lodhi Colony",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Food",
+      "categories": [
+        "Food"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Try a falafel pita or a rice bowl at the Meharchand Market outlet. The creator post also highlights grilled halloumi.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Falafel%20Guys%2C%20Shop%20103%2C%20Meharchand%20Market%2C%20Lodhi%20Colony%2C%20New%20Delhi",
+      "time": null,
+      "price": "₹₹ 200–700",
+      "submitterHandle": "@dfordelhi",
+      "tags": [
+        "falafel",
+        "pita",
+        "quick lunch"
+      ],
+      "sourceUrl": "https://www.instagram.com/p/DgZgzxtx32M/",
+      "postedAt": "2026-12-01",
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/falafel-guys-lodhi-colony-new-delhi",
+        "https://www.google.com/maps/search/?api=1&query=Falafel%20Guys%2C%20Shop%20103%2C%20Meharchand%20Market%2C%20Lodhi%20Colony%2C%20New%20Delhi",
+        "https://imginn.com/p/DgZgzxtx32M/"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time"
+      ],
+      "editorialNotes": null,
+      "address": "Falafel Guys, Shop 103, Meharchand Market, Lodhi Colony, New Delhi",
+      "priceBasis": "Listed ₹1000 for two; approximate ₹500 per person, before extras.",
+      "pricePerPersonEstimateINR": 500,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": null,
+      "sourceType": "Indexed Instagram post",
+      "creatorIndexUrl": "https://imginn.com/p/DgZgzxtx32M/",
+      "engagement": {
+        "likes": 512,
+        "comments": 68,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Search-indexed snapshot, not live Instagram"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Cafe Lota",
+      "area": "National Crafts Museum, Pragati Maidan",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Pair a museum visit with a meal at this courtyard café serving regional Indian dishes.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Cafe%20Lota%2C%20Gate%20No.%205%2C%20National%20Crafts%20Museum%2C%20Bhairon%20Marg%2C%20Pragati%20Maidan%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India",
+      "time": "Daily 08:00-21:30",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "regional Indian",
+        "museum café",
+        "courtyard"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.nationalcraftsmuseum.nic.in/cafe-lota-and-lota-shop",
+        "https://www.google.com/maps/search/?api=1&query=Cafe%20Lota%2C%20Gate%20No.%205%2C%20National%20Crafts%20Museum%2C%20Bhairon%20Marg%2C%20Pragati%20Maidan%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Gate No. 5, National Crafts Museum, Bhairon Marg, Pragati Maidan, New Delhi, Delhi 110001, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Sidecar",
+      "area": "Greater Kailash II, M Block",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Drinks?",
+      "categories": [
+        "Drinks?",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Visit this two-floor cocktail bar for a drink built around house-made ingredients.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Sidecar%2C%20M-29%2C%20first%20floor%2C%20M%20Block%20Market%2C%20Greater%20Kailash%20II%2C%20New%20Delhi",
+      "time": null,
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": null,
+      "tags": [
+        "cocktails",
+        "evening",
+        "GK II"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.sidecarindia.com/contact/",
+        "https://www.district.in/dining/ncr/sidecar-1-greater-kailash-gk-2-new-delhi",
+        "https://www.google.com/maps/search/?api=1&query=Sidecar%2C%20M-29%2C%20first%20floor%2C%20M%20Block%20Market%2C%20Greater%20Kailash%20II%2C%20New%20Delhi"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time"
+      ],
+      "editorialNotes": null,
+      "address": "Sidecar, M-29, first floor, M Block Market, Greater Kailash II, New Delhi",
+      "priceBasis": "Listed ₹3000 for two; approximate ₹1500 per person, before extras.",
+      "pricePerPersonEstimateINR": 1500,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Perch Wine & Coffee Bar",
+      "area": "Khan Market",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Drinks?",
+      "categories": [
+        "Drinks?",
+        "Coffee",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Have coffee earlier in the day or linger over wine later at the Khan Market branch.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Perch%20Wine%20%26%20Coffee%20Bar%2C%2071%2C%20Khan%20Market%2C%20Rabindra%20Nagar%2C%20New%20Delhi%2C%20Delhi%20110003%2C%20India",
+      "time": "Daily 08:00-00:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "wine",
+        "Khan Market",
+        "coffee"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.zomato.com/ncr/perch-wine-coffee-bar-khan-market-new-delhi/info",
+        "https://www.google.com/maps/search/?api=1&query=Perch%20Wine%20%26%20Coffee%20Bar%2C%2071%2C%20Khan%20Market%2C%20Rabindra%20Nagar%2C%20New%20Delhi%2C%20Delhi%20110003%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "71, Khan Market, Rabindra Nagar, New Delhi, Delhi 110003, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "UnBound Cafe",
+      "area": "Sector 17, Dwarka",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Go for coffee and café food. Check the café’s programme before making plans around live music.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Unbound%20Cafe%2C%20157%2C%20opposite%20Bank%20Of%20Baroda%2C%20Pocket%20C8%2C%20Sector%2017%20Dwarka%2C%20Dwarka%2C%20Delhi%2C%20110078%2C%20India",
+      "time": "Daily 11:00–00:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "live music",
+        "Dwarka",
+        "coffee"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://cafeunbound.com/",
+        "https://www.google.com/maps/search/?api=1&query=Unbound%20Cafe%2C%20157%2C%20opposite%20Bank%20Of%20Baroda%2C%20Pocket%20C8%2C%20Sector%2017%20Dwarka%2C%20Dwarka%2C%20Delhi%2C%20110078%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "157, opposite Bank Of Baroda, Pocket C8, Sector 17 Dwarka, Dwarka, Delhi, 110078, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Mehrauli Archaeological Park",
+      "area": "Ladha Sarai, Mehrauli",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Make a daylight walk around Jamali Kamali and the other scattered monuments, separate from the Qutub Minar visit.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Mehrauli%20Archaeological%20Park%20main%20entrance%2C%20Ladha%20Sarai%2C%20New%20Delhi",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "ruins",
+        "heritage walk",
+        "Mehrauli"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html",
+        "https://www.google.com/maps/search/?api=1&query=Mehrauli%20Archaeological%20Park%20main%20entrance%2C%20Ladha%20Sarai%2C%20New%20Delhi"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Mehrauli Archaeological Park main entrance, Ladha Sarai, New Delhi",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "National Crafts Museum & Hastkala Academy",
+      "area": "Bhairon Marg, Pragati Maidan",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "See traditional textiles and craft objects, then walk through the recreated village spaces.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=National%20Crafts%20Museum%20%26%20Hastkala%20Academy%2C%20Bhairon%20Marg%2C%20Pragati%20Maidan%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India",
+      "time": "Tue–Sun 10:00–18:00; Monday closed",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "textiles",
+        "crafts",
+        "museum"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://nationalcraftsmuseum.nic.in/faqs",
+        "https://nationalcraftsmuseum.nic.in/plan-your-visit",
+        "https://www.google.com/maps/search/?api=1&query=National%20Crafts%20Museum%20%26%20Hastkala%20Academy%2C%20Bhairon%20Marg%2C%20Pragati%20Maidan%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Bhairon Marg, Pragati Maidan, New Delhi, Delhi 110001, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Sanskriti Kendra",
+      "area": "Anandagram, Aya Nagar",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Look through the terracotta and everyday-object collections in the Anandagram campus. Confirm public access before travelling.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Sanskriti%20Kendra%2C%20Aya%20Nagar%2C%20Delhi%2C%20Anandagram%2C%20Mehrauli-Gurgaon%20Rd%2C%20Aya%20Nagar%2C%20New%20Delhi%2C%20Delhi%20110047%2C%20India&query_place_id=ChIJVVVVVVUBDTkRw9lvmOS59aU",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "terracotta",
+        "craft museum",
+        "quiet outing"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://delhitourism.gov.in/entertainment/sanskriti_kendra_terracotta.html",
+        "https://www.google.com/maps/search/?api=1&query=Sanskriti%20Kendra%2C%20Aya%20Nagar%2C%20Delhi%2C%20Anandagram%2C%20Mehrauli-Gurgaon%20Rd%2C%20Aya%20Nagar%2C%20New%20Delhi%2C%20Delhi%20110047%2C%20India&query_place_id=ChIJVVVVVVUBDTkRw9lvmOS59aU"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "editorialNotes": "Confirm public visitor access before publishing.",
+      "address": "Anandagram, Mehrauli-Gurgaon Rd, Aya Nagar, New Delhi, Delhi 110047, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Agrasen ki Baoli",
+      "area": "Hailey Road, Mandi House",
+      "city": "Delhi NCR",
+      "region": "Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Take a short detour off Hailey Road to see the stepwell’s descending stairway and arched niches.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Agrasen%20ki%20Baoli%2C%20Hailey%20Rd%2C%20Hamdard%20Nagar%2C%20Vakil%20Lane%2C%20Mandi%20House%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India",
+      "time": "Daily 09:00–17:30",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "stepwell",
+        "heritage",
+        "architecture"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.delhitourism.gov.in/dt/explore_the_city/agrasen_ki_baoli.html",
+        "https://delhitourism.gov.in/dt/explore-the-city.html",
+        "https://www.google.com/maps/search/?api=1&query=Agrasen%20ki%20Baoli%2C%20Hailey%20Rd%2C%20Hamdard%20Nagar%2C%20Vakil%20Lane%2C%20Mandi%20House%2C%20New%20Delhi%2C%20Delhi%20110001%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Hailey Rd, Hamdard Nagar, Vakil Lane, Mandi House, New Delhi, Delhi 110001, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "The Indrawaram Cafe",
+      "area": "Knowledge Park II, Greater Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Food",
+      "categories": [
+        "Food"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Try a benne dosa or South Indian thali near Knowledge Park II metro. The café advertises round-the-clock service.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=The%20Indrawaram%20Cafe%2C%20Shop%20No%2C%20First%20Floor%2C%206%20%26%207%2C%20Knowledge%20Park%20II%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201310%2C%20India&query_place_id=ChIJWef671_BDDkRg3qfYngtG2M",
+      "time": "Daily open 24 hours",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": "@noidagram",
+      "tags": [
+        "benne dosa",
+        "thali",
+        "metro"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://theindrawaramcafe.com/",
+        "https://www.district.in/dining/ncr/the-indrawaram-cafe-omega-2-greater-noida",
+        "https://www.google.com/maps/search/?api=1&query=The%20Indrawaram%20Cafe%2C%20Shop%20No%2C%20First%20Floor%2C%206%20%26%207%2C%20Knowledge%20Park%20II%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201310%2C%20India&query_place_id=ChIJWef671_BDDkRg3qfYngtG2M",
+        "https://www.noidagram.com/reels"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "sourceUrl",
+        "postedAt"
+      ],
+      "editorialNotes": null,
+      "address": "Shop No, First Floor, 6 & 7, Knowledge Park II, Greater Noida, Uttar Pradesh 201310, India",
+      "priceBasis": "Listed ₹1700 for two; approximate ₹850 per person, before extras.",
+      "pricePerPersonEstimateINR": 850,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Creator’s public reel index",
+      "creatorIndexUrl": "https://www.noidagram.com/reels",
+      "engagement": {
+        "likes": 261,
+        "comments": 4,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Creator website snapshot"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Spezia Bistro — Sector 104",
+      "area": "Hajipur, Sector 104, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Share pizza or pasta at the Hajipur branch on the second floor; this is not the Binge Central branch.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Spezia%20Bistro%2C%20GT%2001%2F02%202nd%20Floor%2C%20Sector%20104%2C%20Noida%2C%20Uttar%20Pradesh%20201304%2C%20India&query_place_id=ChIJRWjy0UnnDDkR3WgiokQiCNI",
+      "time": "Daily 12:00-23:00",
+      "price": "₹₹₹ 700–2000",
+      "submitterHandle": "@noidagram",
+      "tags": [
+        "pizza",
+        "pasta",
+        "casual date"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://speziabistro.com/store-locator",
+        "https://www.district.in/dining/ncr/spezia-bistro-hajipur-noida",
+        "https://www.google.com/maps/search/?api=1&query=Spezia%20Bistro%2C%20GT%2001%2F02%202nd%20Floor%2C%20Sector%20104%2C%20Noida%2C%20Uttar%20Pradesh%20201304%2C%20India&query_place_id=ChIJRWjy0UnnDDkR3WgiokQiCNI",
+        "https://www.noidagram.com/reels"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "sourceUrl",
+        "postedAt"
+      ],
+      "editorialNotes": null,
+      "address": "GT 01/02 2nd Floor, Sector 104, Noida, Uttar Pradesh 201304, India",
+      "priceBasis": "Listed ₹2000 for two; approximate ₹1000 per person, before extras.",
+      "pricePerPersonEstimateINR": 1000,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Creator’s public reel index",
+      "creatorIndexUrl": "https://www.noidagram.com/reels",
+      "engagement": {
+        "likes": 129,
+        "comments": 4,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "basis": "Creator website snapshot"
+      },
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Okhla Bird Sanctuary",
+      "area": "Okhla Barrage, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Take binoculars for a daylight walk around the Yamuna wetland. Check the current gate hours before leaving.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Okhla%20Bird%20Sanctuary%2C%20Okhla%20Barrage%2C%20Noida",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "birdwatching",
+        "wetlands",
+        "Yamuna"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://gbnagar.nic.in/tourist-place/okhla-bird-sanctuary/",
+        "https://www.google.com/maps/search/?api=1&query=Okhla%20Bird%20Sanctuary%2C%20Okhla%20Barrage%2C%20Noida"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Okhla Bird Sanctuary, Okhla Barrage, Noida",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Surajpur Wetland",
+      "area": "Surajpur, Greater Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Go during daylight for wetland birdwatching, away from the shopping districts.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Surajpur%20Wetland%2C%20GFGQ%2BF6Q%2C%20Surajpur%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201306%2C%20India&query_place_id=ChIJtYH_j8brDDkRfBrdm3S70uA",
+      "time": "Daily 07:00-16:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "birdwatching",
+        "wetland",
+        "nature"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://gbnagar.nic.in/tourist-place/surajpur-wetland/",
+        "https://www.google.com/maps/search/?api=1&query=Surajpur%20Wetland%2C%20GFGQ%2BF6Q%2C%20Surajpur%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201306%2C%20India&query_place_id=ChIJtYH_j8brDDkRfBrdm3S70uA"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": "Check current access with the forest department.",
+      "address": "GFGQ+F6Q, Surajpur, Greater Noida, Uttar Pradesh 201306, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Samrat Mihir Bhoj City Park",
+      "area": "Alpha II commercial belt, Greater Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Use the landscaped city park for a green break or a short evening walk around Alpha II.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Samrat%20Mihir%20Bhoj%20Park%2C%20FGFC%2BG77%2C%20Alpha-II%20Commercial%20Belt%2C%20Block%20B%2C%20Nawada%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201315%2C%20India&query_place_id=ChIJHYCZyobqDDkRUxNjrVZXFsg",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "park",
+        "green break",
+        "Alpha II"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://gbnagar.nic.in/tourist-place/city-park/",
+        "https://www.google.com/maps/search/?api=1&query=Samrat%20Mihir%20Bhoj%20Park%2C%20FGFC%2BG77%2C%20Alpha-II%20Commercial%20Belt%2C%20Block%20B%2C%20Nawada%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201315%2C%20India&query_place_id=ChIJHYCZyobqDDkRUxNjrVZXFsg"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "FGFC+G77, Alpha-II Commercial Belt, Block B, Nawada, Greater Noida, Uttar Pradesh 201315, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Meghdootam Park",
+      "area": "Sector 50, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Take a slow neighbourhood walk on the landscaped paths in Sector 50.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Meghdootam%20Park%2C%20Fatehpur%2C%20F-19%2C%20Fatehpur%2C%20F%20Block%2C%20Sector%2050%2C%20Noida%2C%20Uttar%20Pradesh%20201303%2C%20India&query_place_id=ChIJ9UhlUonlDDkRGZCTuAo7lsA",
+      "time": "Daily 05:00-20:30",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "neighbourhood park",
+        "walking",
+        "noida"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.tasteyatra.com/india/noida/meghdootam-park",
+        "https://www.google.com/maps/search/?api=1&query=Meghdootam%20Park%2C%20Fatehpur%2C%20F-19%2C%20Fatehpur%2C%20F%20Block%2C%20Sector%2050%2C%20Noida%2C%20Uttar%20Pradesh%20201303%2C%20India&query_place_id=ChIJ9UhlUonlDDkRGZCTuAo7lsA"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Fatehpur, F-19, Fatehpur, F Block, Sector 50, Noida, Uttar Pradesh 201303, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Botanic Garden of Indian Republic",
+      "area": "Sector 38, Noida",
+      "city": "Delhi NCR",
+      "region": "Noida / Greater Noida",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Look for the botanical collections rather than treating it as a general picnic park. Verify public access before travel.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Botanic%20Garden%20of%20Indian%20Republic%2C%20Capt.%20Viijyant%2C%20Captain%20Vijyant%20Thapar%20Marg%2C%20Sector%2038%2C%20Noida%2C%20Uttar%20Pradesh%20201303%2C%20India&query_place_id=ChIJj0a0TMrlDDkRJt769QiSD2c",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "botany",
+        "plants",
+        "green space"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://bsi.gov.in/bsi-garden/en?rcu=141",
+        "https://www.google.com/maps/search/?api=1&query=Botanic%20Garden%20of%20Indian%20Republic%2C%20Capt.%20Viijyant%2C%20Captain%20Vijyant%20Thapar%20Marg%2C%20Sector%2038%2C%20Noida%2C%20Uttar%20Pradesh%20201303%2C%20India&query_place_id=ChIJj0a0TMrlDDkRJt769QiSD2c"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "editorialNotes": "Day-to-day public visitor access is unverified.",
+      "address": "Capt. Viijyant, Captain Vijyant Thapar Marg, Sector 38, Noida, Uttar Pradesh 201303, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Roots — Cafe in the Park",
+      "area": "Leisure Valley, Sector 29",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Start with tea or breakfast beside Leisure Valley; the park makes an easy second stop.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Roots%20-%20Cafe%20in%20the%20Park%2C%20Leisure%20Valley%20Rd%2C%20Near%20Rajiv%20Gandhi%20Park%2C%20Sector%2029%2C%20Gurugram%2C%20Haryana%20122009%2C%20India",
+      "time": "Daily 08:00-21:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "park café",
+        "breakfast",
+        "outdoor seating"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=Roots%20-%20Cafe%20in%20the%20Park%2C%20Leisure%20Valley%20Rd%2C%20Near%20Rajiv%20Gandhi%20Park%2C%20Sector%2029%2C%20Gurugram%2C%20Haryana%20122009%2C%20India"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Leisure Valley Rd, Near Rajiv Gandhi Park, Sector 29, Gurugram, Haryana 122009, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Under The Neem",
+      "area": "Karma Lakelands, Sector 80",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Book ahead for a farm-to-table meal in garden surroundings at Karma Lakelands.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Under%20The%20Neem%2C%20Karma%20Lakelands%2C%20Sector%2080%2C%20Gurugram%2C%20Haryana%20122012%2C%20India",
+      "time": "Daily 08:30-00:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "garden dining",
+        "farm-to-table",
+        "Sector 80"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.karmachalets.co.in/cafe-kraft-kitchen/under-the-neem",
+        "https://www.google.com/maps/search/?api=1&query=Under%20The%20Neem%2C%20Karma%20Lakelands%2C%20Sector%2080%2C%20Gurugram%2C%20Haryana%20122012%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "Karma Lakelands, Sector 80, Gurugram, Haryana 122012, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Aravalli Biodiversity Park",
+      "area": "DLF Phase III, Sector 24",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Walk marked trails through restored native Aravalli habitat. This is the Gurugram park, not the similarly named Delhi park.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Aravali%20Biodiversity%20Park%2C%20F4J6%2BPJ4%2C%20Acharya%20Shree%20Tulsi%20Marg%2C%20DLF%20Phase%203%2C%20Sector%2024%2C%20Gurugram%2C%20Haryana%20122002%2C%20India",
+      "time": "Daily 06:00–11:00 and 15:00–18:00 (public listing; may vary seasonally)",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "native plants",
+        "daylight trails",
+        "Aravalli"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.iamgurgaon.org/initiatives/aravalli-biodiversity-park-gurugram",
+        "https://www.google.com/maps/search/?api=1&query=Aravali%20Biodiversity%20Park%2C%20F4J6%2BPJ4%2C%20Acharya%20Shree%20Tulsi%20Marg%2C%20DLF%20Phase%203%2C%20Sector%2024%2C%20Gurugram%2C%20Haryana%20122002%2C%20India"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "F4J6+PJ4, Acharya Shree Tulsi Marg, DLF Phase 3, Sector 24, Gurugram, Haryana 122002, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps name/address search; not a confirmed exact pin",
+      "hoursEvidence": "Venue or public listing; see sources",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Sultanpur National Park",
+      "area": "Sultanpur, Gurugram district",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Plan a daytime birdwatching outing around the wetland. Check forest-department notices and any seasonal restrictions before leaving.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Sultanpur%20National%20Park%2C%20Gurgaon%20-%20Farukhnagar%20Rd%2C%20Sultanpur%2C%20Gurugram%2C%20Haryana%20122006%2C%20India&query_place_id=ChIJ5dYcWkgUDTkRSbk2kBkmVb8",
+      "time": "Mon, Wed, Thu, Fri, Sat, Sun 07:00-16:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "migratory birds",
+        "wetland",
+        "day drive"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://wildlife.haryanaforest.gov.in/sultanpur-national-park/",
+        "https://www.google.com/maps/search/?api=1&query=Sultanpur%20National%20Park%2C%20Gurgaon%20-%20Farukhnagar%20Rd%2C%20Sultanpur%2C%20Gurugram%2C%20Haryana%20122006%2C%20India&query_place_id=ChIJ5dYcWkgUDTkRSbk2kBkmVb8"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": "Check forest department notices; current listing omits Tuesday.",
+      "address": "Gurgaon - Farukhnagar Rd, Sultanpur, Gurugram, Haryana 122006, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Aryan Museum of Folk, Tribal and Neglected Art",
+      "area": "Kusum Marg, DLF Phase I",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Explore a specialist collection of folk and tribal objects. Confirm public visiting arrangements first; older directories show a different location.",
+      "locationUrl": null,
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "folk art",
+        "museum",
+        "appointment check"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.museumoffolkandtribalart.in/contact.html"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "locationUrl",
+        "time",
+        "price"
+      ],
+      "editorialNotes": "Venue lists 10 Kusum Marg, DLF Phase I. Older public directories list Sector 4; confirm visitor access and exact pin.",
+      "address": null,
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": null,
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "Leisure Valley Park",
+      "area": "Sector 29, Gurugram",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Take an easy walk through the public park before breakfast or after a café stop in Sector 29.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Leisure%20Valley%20Park%2C%20287%2C%20NH%208%2C%20Sector%2029%2C%20Gurugram%2C%20Haryana%20122009%2C%20India&query_place_id=ChIJb1VVBf0YDTkRh1Md9mN3zyI",
+      "time": "Daily 06:00-20:00",
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "city park",
+        "walk",
+        "Sector 29"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.haryana.com/tourism/leisure-valley-park-gurugram",
+        "https://www.google.com/maps/search/?api=1&query=Leisure%20Valley%20Park%2C%20287%2C%20NH%208%2C%20Sector%2029%2C%20Gurugram%2C%20Haryana%20122009%2C%20India&query_place_id=ChIJb1VVBf0YDTkRh1Md9mN3zyI"
+      ],
+      "confidence": "High",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "price"
+      ],
+      "editorialNotes": null,
+      "address": "287, NH 8, Sector 29, Gurugram, Haryana 122009, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": "Public place listing; recheck holiday hours",
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "32nd Avenue",
+      "area": "Sector 15 Part II, Gurugram",
+      "city": "Delhi NCR",
+      "region": "Gurugram",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Walk the dining courtyard and arcade, then pick a café or restaurant instead of making the whole evening about one reservation.",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=32nd%20Avenue%2C%20NH%2048%2C%20Sector%2015%20Part%202%2C%20Sector%2015%2C%20Gurugram%2C%20Haryana%20122001%2C%20India&query_place_id=ChIJYxeFb08YDTkRDNXoZQqcpVU",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "courtyard",
+        "food crawl",
+        "Sector 15"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.google.com/maps/search/?api=1&query=32nd%20Avenue%2C%20NH%2048%2C%20Sector%2015%20Part%202%2C%20Sector%2015%2C%20Gurugram%2C%20Haryana%20122001%2C%20India&query_place_id=ChIJYxeFb08YDTkRDNXoZQqcpVU"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "editorialNotes": "Each venue has its own hours and prices.",
+      "address": "NH 48, Sector 15 Part 2, Sector 15, Gurugram, Haryana 122001, India",
+      "priceBasis": null,
+      "pricePerPersonEstimateINR": null,
+      "entryFeeINR": null,
+      "locationEvidence": "Google Maps place match",
+      "hoursEvidence": null,
+      "sourceType": "Venue, listing or editorial source",
+      "creatorIndexUrl": null,
+      "engagement": null,
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "name": "India Gate to Pandara Road",
+      "area": "Central Delhi",
+      "city": "Delhi NCR",
+      "category": "Gedi Routes",
+      "categories": [
+        "Gedi Routes"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Circle India Gate using open public lanes, then park legally near Pandara Road for dinner.",
+      "locationUrl": "https://www.google.com/maps/dir/?api=1&origin=India%20Gate%2C%20New%20Delhi&destination=Pandara%20Road%20Market%2C%20New%20Delhi&travelmode=driving&waypoints=C-Hexagon%2C%20New%20Delhi",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "city lights",
+        "dinner stop"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.ooru.club/blog/gedi-routes-in-delhi.html",
+        "https://delhitourism.gov.in/dt/explore-the-city.html"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "origin": "India Gate, New Delhi",
+      "waypoints": [
+        "C-Hexagon, New Delhi"
+      ],
+      "destination": "Pandara Road Market, New Delhi",
+      "trafficNote": "Suggested public-road route, not a live traffic or access check. Stops have separate hours. Fuel, parking and food costs vary.",
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "gediRoutes"
+    },
+    {
+      "name": "Connaught Place evening loop",
+      "area": "Central Delhi",
+      "city": "Delhi NCR",
+      "category": "Gedi Routes",
+      "categories": [
+        "Gedi Routes"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Take a short loop using open lanes near the Outer Circle and finish on foot around Janpath.",
+      "locationUrl": "https://www.google.com/maps/dir/?api=1&origin=Connaught%20Place%20Outer%20Circle%2C%20New%20Delhi&destination=Janpath%20Market%2C%20New%20Delhi&travelmode=driving&waypoints=Barakhamba%20Road%2C%20New%20Delhi",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "city drive",
+        "market"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.ooru.club/blog/gedi-routes-in-delhi.html",
+        "https://www.ndmc.gov.in/ndmc/tourist_locations.aspx"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "origin": "Connaught Place Outer Circle, New Delhi",
+      "waypoints": [
+        "Barakhamba Road, New Delhi"
+      ],
+      "destination": "Janpath Market, New Delhi",
+      "trafficNote": "Suggested public-road route, not a live traffic or access check. Stops have separate hours. Fuel, parking and food costs vary.",
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "gediRoutes"
+    },
+    {
+      "name": "Shanti Path to Nehru Park",
+      "area": "Chanakyapuri, Delhi",
+      "city": "Delhi NCR",
+      "category": "Gedi Routes",
+      "categories": [
+        "Gedi Routes"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Take the public embassy-district avenue and end at Nehru Park during its visitor hours. Obey security cordons and no-stopping signs.",
+      "locationUrl": "https://www.google.com/maps/dir/?api=1&origin=Shanti%20Path%2C%20Chanakyapuri%2C%20New%20Delhi&destination=Nehru%20Park%2C%20Chanakyapuri%2C%20New%20Delhi&travelmode=driving",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "tree-lined road",
+        "daylight stop"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.ooru.club/blog/gedi-routes-in-delhi.html",
+        "https://www.ndmc.gov.in/services/ndmc_parks.aspx"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "origin": "Shanti Path, Chanakyapuri, New Delhi",
+      "waypoints": [],
+      "destination": "Nehru Park, Chanakyapuri, New Delhi",
+      "trafficNote": "Suggested public-road route, not a live traffic or access check. Stops have separate hours. Fuel, parking and food costs vary.",
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "gediRoutes"
+    },
+    {
+      "name": "Signature Bridge Yamuna crossing",
+      "area": "North Delhi",
+      "city": "Delhi NCR",
+      "category": "Gedi Routes",
+      "categories": [
+        "Gedi Routes"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Cross the Yamuna on the main road for a view of the bridge from the car. Do not stop on the bridge.",
+      "locationUrl": "https://www.google.com/maps/dir/?api=1&origin=Wazirabad%2C%20New%20Delhi&destination=Khajuri%20Khas%2C%20New%20Delhi&travelmode=driving&waypoints=Signature%20Bridge%2C%20New%20Delhi",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "bridge",
+        "Yamuna"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.ooru.club/blog/gedi-routes-in-delhi.html"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "origin": "Wazirabad, New Delhi",
+      "waypoints": [
+        "Signature Bridge, New Delhi"
+      ],
+      "destination": "Khajuri Khas, New Delhi",
+      "trafficNote": "Suggested public-road route, not a live traffic or access check. Stops have separate hours. Fuel, parking and food costs vary.",
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "gediRoutes"
+    },
+    {
+      "name": "DND to Noida Expressway coffee run",
+      "area": "Delhi to Noida",
+      "city": "Delhi NCR",
+      "category": "Gedi Routes",
+      "categories": [
+        "Gedi Routes"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Cross the DND and take the expressway toward Sector 144 for a café stop. Stay off the shoulder.",
+      "locationUrl": "https://www.google.com/maps/dir/?api=1&origin=Maharani%20Bagh%2C%20New%20Delhi&destination=Cafe%20Wink%2C%20Sector%20144%2C%20Noida&travelmode=driving&waypoints=DND%20Flyway%2C%20New%20Delhi%7CNoida-Greater%20Noida%20Expressway%2C%20Noida",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "expressway",
+        "coffee stop"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.ooru.club/blog/gedi-routes-in-delhi.html",
+        "https://www.district.in/dining/ncr/cafe-wink-2-shahdara-noida"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "origin": "Maharani Bagh, New Delhi",
+      "waypoints": [
+        "DND Flyway, New Delhi",
+        "Noida-Greater Noida Expressway, Noida"
+      ],
+      "destination": "Cafe Wink, Sector 144, Noida",
+      "trafficNote": "Suggested public-road route, not a live traffic or access check. Stops have separate hours. Fuel, parking and food costs vary.",
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "gediRoutes"
+    },
+    {
+      "name": "Golf Course Road to CyberHub",
+      "area": "Gurugram",
+      "city": "Delhi NCR",
+      "category": "Gedi Routes",
+      "categories": [
+        "Gedi Routes"
+      ],
+      "submitterEmail": "bot@backdoorcity.in",
+      "description": "Follow the public Golf Course Road corridor toward Cyber City and finish on foot at CyberHub.",
+      "locationUrl": "https://www.google.com/maps/dir/?api=1&origin=Two%20Horizon%20Center%2C%20Gurugram&destination=DLF%20CyberHub%2C%20Gurugram&travelmode=driving&waypoints=Golf%20Course%20Road%2C%20Gurugram%7CSikanderpur%2C%20Gurugram",
+      "time": null,
+      "price": null,
+      "submitterHandle": null,
+      "tags": [
+        "city lights",
+        "dinner stop"
+      ],
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "verificationSources": [
+        "https://www.ooru.club/blog/gedi-routes-in-delhi.html",
+        "https://www.dlfcyberhub.com/contact"
+      ],
+      "confidence": "Medium",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "missingFields": [
+        "time",
+        "price"
+      ],
+      "origin": "Two Horizon Center, Gurugram",
+      "waypoints": [
+        "Golf Course Road, Gurugram",
+        "Sikanderpur, Gurugram"
+      ],
+      "destination": "DLF CyberHub, Gurugram",
+      "trafficNote": "Suggested public-road route, not a live traffic or access check. Stops have separate hours. Fuel, parking and food costs vary.",
+      "sourceBatch": "delhi-ncr-discovery",
+      "sourceSection": "gediRoutes"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "submitterHandle": "@dfordelhi",
+      "sourceUrl": "https://www.instagram.com/p/DgUMIe-BvEX/",
+      "postedAt": "2026-11-29",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=H5RJ%2B6PJ%2C+Chanakyapuri%2C+New+Delhi",
+      "time": "Dec 12–13, 11:00–20:00 IST both days",
+      "price": null,
+      "validFrom": "2026-12-12",
+      "validUntil": "2026-12-13",
+      "engagement": {
+        "views": null,
+        "likes": 280,
+        "comments": 2,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "evidence": "Public third-party indexed snapshot; not verified live on Instagram",
+        "sourceUrl": "https://imginn.com/p/DgUMIe-BvEX/"
+      },
+      "entryFeeFromINR": 300,
+      "missingFields": [
+        "price"
+      ],
+      "name": "Christmas Earth Mela",
+      "area": "Chanakyapuri, New Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food"
+      ],
+      "description": "Shop independent makers and stop for festive food or live music on the Embassy of Italy lawns. Entry is through Gate 1; bring a government-issued photo ID.",
+      "tags": [
+        "Christmas market",
+        "crafts",
+        "live music"
+      ],
+      "verificationSources": [
+        "https://earthmela.com/event-christmas-2026.html",
+        "https://in.bookmyshow.com/activities/christmas-earth-mela26/et435c2hj9",
+        "https://imginn.com/p/DgUMIe-BvEX/",
+        "https://www.pixnoy.com/post/6713564525106073271012/"
+      ],
+      "confidence": "High",
+      "notes": "The ₹300 figure is entry only. Indexed round-up from @sodelhi was deduplicated into this event; its original post permalink was not confirmed. The exact format of the DforDELHI post was not confirmed.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "submitterHandle": "@sodelhi",
+      "sourceUrl": "https://www.instagram.com/p/DeRRSiFN2uf/",
+      "postedAt": "2026-10-09",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Gate%20No%2014%2C%20Jawaharlal%20Nehru%20Stadium%2C%20New%20Delhi&query_place_id=ChIJ5Ur3BQDjDDkR215_9_sfa1A",
+      "time": "Dec 19–20, from 12:00 IST; closing unverified",
+      "price": null,
+      "validFrom": "2026-12-19",
+      "validUntil": "2026-12-20",
+      "engagement": null,
+      "entryFeeFromINR": 399,
+      "missingFields": [
+        "price",
+        "closingTime"
+      ],
+      "name": "Boho Bazaar Christmas Market 2026",
+      "area": "Lodhi Road, New Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food"
+      ],
+      "description": "Browse independent gift and homeware stalls and try seasonal food at the Christmas flea market. Use Gate 14 at Jawaharlal Nehru Stadium.",
+      "tags": [
+        "Christmas market",
+        "independent makers",
+        "flea market"
+      ],
+      "verificationSources": [
+        "https://igdatahub.com/profile/sodelhi/",
+        "https://www.skillboxes.com/events/boho-bazaar-christmas-market-2026-sbszqpze",
+        "https://visitdilli.com/events/boho-bazaar-christmas-market-2026-jln"
+      ],
+      "confidence": "Medium",
+      "notes": "₹399 is the reported early-bird entry price, not live ticket inventory or total spend. A more recent indexed @sodelhi promotion was deduplicated; October is the publication date of the specific linked post.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "submitterHandle": "@too_much_on_my_plate",
+      "sourceUrl": "https://www.instagram.com/p/DgrpEq0R-LX/",
+      "postedAt": "2026-12-08",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Cafe%20Neobaa%2C%20East%20Patel%20Nagar%2C%20New%20Delhi&query_place_id=ChIJ9w0l0PcDDTkRwjZtYZRkORM",
+      "time": null,
+      "price": "₹₹ 200–700",
+      "validFrom": null,
+      "validUntil": null,
+      "engagement": {
+        "views": null,
+        "likes": 118,
+        "comments": 28,
+        "shares": null,
+        "saves": null,
+        "observedOn": "2026-12-09",
+        "evidence": "Public third-party indexed snapshot; not verified live on Instagram",
+        "sourceUrl": "https://imginn.com/p/DgrpEq0R-LX/"
+      },
+      "entryFeeFromINR": null,
+      "missingFields": [
+        "time",
+        "validFrom",
+        "validUntil"
+      ],
+      "name": "Cafe Neobaa",
+      "area": "East Patel Nagar, New Delhi",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Drinks?",
+        "Date Plans"
+      ],
+      "description": "This East Patel Nagar café-bar serves pizza and small plates. A December creator post highlights pistachio hot chocolate as a festive pick; availability has not been confirmed by the venue.",
+      "tags": [
+        "hot chocolate",
+        "pizza",
+        "cafe bar"
+      ],
+      "verificationSources": [
+        "https://imginn.com/p/DgrpEq0R-LX/",
+        "https://www.swiggy.com/restaurants/delhi/patel-nagar/cafe-neobaa-1399278/dineout",
+        "https://www.zomato.com/ncr/cafe-neobaa-east-patel-nagar-new-delhi/menu"
+      ],
+      "confidence": "Medium",
+      "notes": "Tier is based on ₹1,200 for two on Swiggy Dineout, not the price of one hot chocolate. Maps lists noon–1 a.m.; other listings disagree, so time is null. Festive flag reflects a recent creator mention only; décor, festive menu terms and dates were not independently verified.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "locationUrl": "https://maps.google.com/?cid=11474805989810228499",
+      "time": "Café daily 07:30–23:30 IST; Christmas menu at lunch and dinner",
+      "price": "₹₹₹ 700–2000",
+      "validFrom": "2026-12-15",
+      "validUntil": "2027-01-01",
+      "engagement": null,
+      "entryFeeFromINR": null,
+      "missingFields": [
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt"
+      ],
+      "name": "The Blue Door Café",
+      "area": "Khan Market, New Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food",
+        "Coffee",
+        "Drinks?"
+      ],
+      "description": "The café is serving a four-course Christmas lunch and dinner, including a dessert course. Come for a sit-down festive meal or add a hot chocolate.",
+      "tags": [
+        "Christmas menu",
+        "hot chocolate",
+        "Khan Market"
+      ],
+      "verificationSources": [
+        "https://www.thebluedoorcafe.com/christmas",
+        "https://www.thebluedoorcafe.com/",
+        "https://www.thebluedoorcafe.com/book"
+      ],
+      "confidence": "High",
+      "notes": "Festive set menu: ₹1,500 vegetarian or ₹1,900 non-vegetarian per person, plus 5% GST. Optional drinks are extra. Google Maps link is published by the café.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Worldmark%201%2C%20Aerocity%2C%20New%20Delhi&query_place_id=ChIJT7XrzmscDTkRgnJie4Vbb8k",
+      "time": "Dec 16–20, 12:00–22:30 IST daily",
+      "price": "Free",
+      "validFrom": "2026-12-16",
+      "validUntil": "2026-12-20",
+      "engagement": null,
+      "entryFeeFromINR": 0,
+      "missingFields": [
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt"
+      ],
+      "name": "Christmas Express",
+      "area": "Aerocity, New Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food"
+      ],
+      "description": "Follow the festive displays across Worldmark 1–3 and browse local makers and holiday bakes. Entry is free and the shopping pass is optional.",
+      "tags": [
+        "free entry",
+        "festive lights",
+        "Christmas bakes"
+      ],
+      "verificationSources": [
+        "https://www.district.in/events/christmas-express-dec15-2026-buy-tickets"
+      ],
+      "confidence": "High",
+      "notes": "Free means you can visit the market and lights without paying. Shopping, food, optional activities and the ₹100 shopping pass are not included. The pin is one stop of the three.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "locationUrl": null,
+      "time": "Dec 20, 11:00–22:00 IST",
+      "price": "Free",
+      "validFrom": "2026-12-20",
+      "validUntil": "2026-12-20",
+      "engagement": null,
+      "entryFeeFromINR": 0,
+      "missingFields": [
+        "locationUrl",
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt"
+      ],
+      "name": "Christmas Carnival by Earth Mela",
+      "area": "DLF Phase 1, Gurugram",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food"
+      ],
+      "description": "Browse local makers and catch carols at the F Block RWA lawns. The carnival also lists a children’s activity area and food stalls.",
+      "tags": [
+        "free entry",
+        "carols",
+        "family outing"
+      ],
+      "verificationSources": [
+        "https://earthmela.com/events.html"
+      ],
+      "confidence": "High",
+      "notes": "Free entry; food or purchases may cost extra. The exact lawn pin was not confirmed. Distinct from the ticketed Earth Mela at the Italian Embassy.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    },
+    {
+      "city": null,
+      "submitterEmail": "bot@backdoorcity.in",
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": null,
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Beejom%20Gram%20Sanctuary%2C%20Tajpur%2C%20Bulandshahr&query_place_id=ChIJSVCJQACdDDkRRpEig8GLWQk",
+      "time": "Dec 20, from 11:30 IST; closing unverified",
+      "price": null,
+      "validFrom": "2026-12-20",
+      "validUntil": "2026-12-20",
+      "engagement": null,
+      "entryFeeFromINR": 299,
+      "missingFields": [
+        "city",
+        "price",
+        "closingTime",
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt"
+      ],
+      "name": "Beejom Winter Mela",
+      "area": "Tajpur, Bulandshahr, Uttar Pradesh",
+      "category": "Hidden Gems",
+      "categories": [
+        "Hidden Gems",
+        "Food"
+      ],
+      "description": "Visit a working farm and animal sanctuary for an outdoor market with pottery, independent makers, traditional winter food and folk music. Food and selected activities are charged separately.",
+      "tags": [
+        "farm outing",
+        "pottery",
+        "winter market"
+      ],
+      "verificationSources": [
+        "https://www.district.in/events/beejom-winter-mela-2026-dec20-2026-buy-tickets",
+        "https://beejom.com/",
+        "https://beejom.com/blogs/news/beejom-gram-sanctuary"
+      ],
+      "confidence": "High",
+      "notes": "Venue verifies Tajpur in Bulandshahr. Do not use the ticketing platform’s Greater Noida regional label as the venue locality. BackdoorCity city mapping was not verified. A winter mela, not explicitly branded Christmas.",
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=abcoffee+Club+125",
+      "time": null,
+      "price": null,
+      "submitterHandle": "@dfordelhi",
+      "sourceUrl": "https://www.instagram.com/p/DgKou3QyCke/",
+      "postedAt": "2026-11-25",
+      "lastVerified": "2026-12-09",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "engagement": {
+        "likes": 141,
+        "comments": 8,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "evidence": "Indexed snapshot, not live",
+        "source": "https://imginn.com/p/DgKou3QyCke/"
+      },
+      "name": "abcoffee Club 125",
+      "area": "Sector 125, Noida",
+      "category": "Coffee",
+      "categories": [
+        "Coffee",
+        "Food"
+      ],
+      "description": "Stop at Club 125 for hot pistachio chocolate, listed on this branch’s menu. The creator post covered the chain's winter drinks rather than this specific branch.",
+      "tags": [
+        "hot chocolate",
+        "pistachio",
+        "winter drinks"
+      ],
+      "verificationSources": [
+        "https://www.swiggy.com/city/noida-1/abcoffee-city-zone-5-sector-125-rest1422085",
+        "https://abcoffee.in/pages/our-decks",
+        "https://imginn.com/p/DgKou3QyCke/"
+      ],
+      "confidence": "Medium",
+      "featuredItemINR": 289,
+      "missingFields": [
+        "time",
+        "price",
+        "validFrom",
+        "validUntil"
+      ],
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "locationUrl": null,
+      "time": null,
+      "price": "₹₹ 200–700",
+      "submitterHandle": "@dfordelhi",
+      "sourceUrl": "https://www.instagram.com/p/DghHJNTtvN9/",
+      "postedAt": "2026-12-04",
+      "lastVerified": "2026-12-09",
+      "festive": false,
+      "festival": null,
+      "validFrom": null,
+      "validUntil": null,
+      "engagement": {
+        "likes": 186,
+        "comments": 5,
+        "views": null,
+        "shares": null,
+        "saves": null,
+        "evidence": "Indexed snapshot, not live",
+        "source": "https://imginn.com/p/DghHJNTtvN9/"
+      },
+      "name": "ADED - All Day Every Day",
+      "area": "Netaji Subhash Place, Pitampura",
+      "category": "Food",
+      "categories": [
+        "Food",
+        "Drinks?",
+        "Date Plans"
+      ],
+      "description": "Find this restaurant on the fourth floor of Unity One Elegante. The menu covers Italian dishes and burgers; the creator post highlights its retro interiors and cocktails.",
+      "tags": [
+        "retro interiors",
+        "cocktails",
+        "burgers"
+      ],
+      "verificationSources": [
+        "https://www.district.in/dining/ncr/aded-all-day-every-day-netaji-subhash-place-new-delhi",
+        "https://www.swiggy.com/restaurants/delhi/pitampura/aded-all-day-every-day-1477854/dineout",
+        "https://imginn.com/p/DghHJNTtvN9/"
+      ],
+      "confidence": "Medium",
+      "missingFields": [
+        "locationUrl",
+        "time"
+      ],
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "incompleteDiscoveries"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "locationUrl": "https://maps.google.com/?cid=9812630674973873834",
+      "time": "Café daily 07:00–23:00 IST; Dec 21 workshop at 16:00; Dec 25 brunch 07:00–14:00",
+      "price": null,
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "validFrom": "2026-12-01",
+      "validUntil": "2026-12-25",
+      "engagement": null,
+      "name": "Mrs Kaur’s Café - 25 Days of Christmas",
+      "area": "Golf Course Road, Gurugram",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food",
+        "Coffee"
+      ],
+      "description": "Book ahead for gingerbread-house decorating on December 21, or visit for the bakery’s Christmas Day brunch. The decorating session has eight seats.",
+      "tags": [
+        "gingerbread",
+        "bakery",
+        "Christmas brunch"
+      ],
+      "verificationSources": [
+        "https://mrskaurs.com/pages/christmas"
+      ],
+      "confidence": "High",
+      "missingFields": [
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt",
+        "price"
+      ],
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Ikigai+Farm+Noida&query_place_id=ChIJyUEj6KznDDkR_rmrlrVlrZc",
+      "time": "Dec 20, 11:00–20:00 IST",
+      "price": null,
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "validFrom": "2026-12-20",
+      "validUntil": "2026-12-20",
+      "engagement": null,
+      "name": "Ikigai Christmas Carnival & Food Festival 2026",
+      "area": "Sector 134, Noida",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans",
+        "Food"
+      ],
+      "description": "Explore a Christmas market and food stalls at Ikigai Farm, with live entertainment and family activities.",
+      "tags": [
+        "farm carnival",
+        "food festival",
+        "Christmas market"
+      ],
+      "verificationSources": [
+        "https://www.premiertickets.co/event/ikigai-christmas-carnival-food-festival-2026",
+        "https://www.premiertickets.co/promoter/ikigai-farm"
+      ],
+      "confidence": "High",
+      "missingFields": [
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt",
+        "price"
+      ],
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    },
+    {
+      "city": "Delhi NCR",
+      "submitterEmail": "bot@backdoorcity.in",
+      "locationUrl": null,
+      "time": "Dec 13, from 12:00 IST; closing time unverified",
+      "price": null,
+      "submitterHandle": null,
+      "sourceUrl": null,
+      "postedAt": null,
+      "lastVerified": "2026-12-09",
+      "festive": true,
+      "festival": "Christmas",
+      "validFrom": "2026-12-13",
+      "validUntil": "2026-12-13",
+      "engagement": null,
+      "name": "REPPP Christmas Carnival",
+      "area": "Mehrauli, New Delhi",
+      "category": "Date Plans",
+      "categories": [
+        "Date Plans"
+      ],
+      "description": "Visit this festive afternoon at a padel and pickleball venue for ornament painting and carnival games.",
+      "tags": [
+        "ornament painting",
+        "carnival games",
+        "family outing"
+      ],
+      "verificationSources": [
+        "https://www.district.in/events/reppp-christmas-carnival-dec13-2026-buy-tickets"
+      ],
+      "confidence": "High",
+      "entryFeeFromINR": 499,
+      "missingFields": [
+        "submitterHandle",
+        "sourceUrl",
+        "postedAt",
+        "locationUrl",
+        "closingTime",
+        "price"
+      ],
+      "sourceBatch": "instagram-discovery",
+      "sourceSection": "editorialFallback"
+    }
+  ]
+}

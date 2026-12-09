@@ -1,17 +1,26 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { SignInButton, SignUpButton, UserButton, useAuth, useUser } from "@clerk/nextjs";
 import AddSpotScreen from "@/components/screens/AddSpotScreen";
 import CommunityFeedScreen, { FeedSpot, FeedReview } from "@/components/screens/CommunityFeedScreen";
+import MysteryGiftBuilder from "@/components/gift/MysteryGiftBuilder";
+import AiSantaWidget from "@/components/santa/AiSantaWidget";
+import MessageModal from "@/components/screens/MessageModal";
+import { ChristmasToggle, ChristmasTreeIcon, FestiveDots, useChristmasTheme } from "@/components/ui/ChristmasTheme";
 import { API_URL } from "@/lib/api";
+import { filterVisibleCategories } from "@/lib/categories";
+import { SantaRecommendedSpot } from "@/lib/santa";
 
 const toSlug = (str: string) => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
-export default function AppContainer({ slug }: { slug?: string[] }) {
+export default function AppContainer({ slug, initialView }: { slug?: string[]; initialView?: "gift" }) {
   const { isLoaded: authLoaded, isSignedIn, user } = useUser();
   const { getToken } = useAuth();
+  const { enabled: christmasEnabled } = useChristmasTheme();
   const isInitialFeed = slug?.[0] === 'feed';
+  const isInitialGift = initialView === "gift" || slug?.[0] === 'gift';
 
   const [cities, setCities] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -25,8 +34,12 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   const [loadingSpots, setLoadingSpots] = useState(false);
   const [loadingSidebar, setLoadingSidebar] = useState(true);
   const [citySearch, setCitySearch] = useState("");
-  const [showWelcome, setShowWelcome] = useState(!isInitialFeed && !(slug && slug[0]));
+  const [showWelcome, setShowWelcome] = useState(!isInitialFeed && !isInitialGift && !(slug && slug[0]));
   const [showFeed, setShowFeed] = useState(isInitialFeed);
+  const [showGift, setShowGift] = useState(isInitialGift);
+  const [santaOpen, setSantaOpen] = useState(false);
+  const [messageModalOpen, setMessageModalOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
@@ -48,16 +61,40 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   const [editOpen, setEditOpen] = useState(false);
   const [editFields, setEditFields] = useState<Record<string, string>>({});
   const [editCategoryIds, setEditCategoryIds] = useState<string[]>([]);
+  const [editReason, setEditReason] = useState("");
   const [editEmail, setEditEmail] = useState("anonymous@example.com");
   const [editLoading, setEditLoading] = useState(false);
   const [editError, setEditError] = useState("");
-  const [editSuccess, setEditSuccess] = useState(false);
+  const [editSuccess, setEditSuccess] = useState("");
 
   // Delete spot state
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteReason, setDeleteReason] = useState("");
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [deleteSuccess, setDeleteSuccess] = useState("");
   const [authPromptAction, setAuthPromptAction] = useState<'edit' | 'delete' | null>(null);
+
+  useEffect(() => {
+    if (!authLoaded || !isSignedIn) {
+      return;
+    }
+    let active = true;
+    getToken()
+      .then((token) => {
+        if (!token) return null;
+        return fetch(`${API_URL}/api/admin/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }).then((r) => (r.ok ? r.json() : null));
+      })
+      .then((data) => {
+        if (active && data) setIsAdmin(Boolean(data.isAdmin));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [authLoaded, isSignedIn, getToken]);
 
   useEffect(() => {
     setLoadingSidebar(true);
@@ -74,13 +111,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       .then(([citiesData, categoriesData]) => {
         setCities(citiesData);
 
-        // Override category name for display
-        const mappedCategories = categoriesData.map((c: any) => {
-          if (c.name.includes("Co-working") || c.name === "Co Working") {
-            return { ...c, name: "Co Working Space" };
-          }
-          return c;
-        });
+        const mappedCategories = filterVisibleCategories(categoriesData);
         setCategories(mappedCategories);
 
         let initialCity = null;
@@ -160,16 +191,24 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       if (parts.length === 0) {
         setShowWelcome(true);
         setShowFeed(false);
+        setShowGift(false);
         setActiveCity(null);
         setActiveSpot(null);
       } else if (parts[0] === 'feed') {
         setShowFeed(true);
+        setShowGift(false);
+        setShowWelcome(false);
+        setActiveSpot(null);
+      } else if (parts[0] === 'gift' && !parts[1]) {
+        setShowGift(true);
+        setShowFeed(false);
         setShowWelcome(false);
         setActiveSpot(null);
       } else {
         const matchedCity = cities.find((c: any) => toSlug(c.name) === parts[0]);
         if (matchedCity) {
           setShowFeed(false);
+          setShowGift(false);
           setShowWelcome(false);
           setActiveCity(matchedCity);
           if (parts[1]) {
@@ -190,7 +229,9 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   useEffect(() => {
     if (loadingSidebar) return;
     let path = '/';
-    if (showFeed) {
+    if (showGift) {
+      path = '/gift';
+    } else if (showFeed) {
       path = '/feed';
     } else if (showWelcome) {
       path = '/';
@@ -206,7 +247,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
     if (window.location.pathname !== path) {
       window.history.pushState(null, '', path);
     }
-  }, [activeCity, activeCategory, activeSpot, showWelcome, showFeed, loadingSidebar]);
+  }, [activeCity, activeCategory, activeSpot, showWelcome, showFeed, showGift, loadingSidebar]);
 
   const handleUpvote = async (spotId: string, currentVotes: number) => {
     if (voteLoading[spotId] || votedSpotIds.has(spotId)) return;
@@ -294,7 +335,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
     }
     setEditError('');
     setEditLoading(true);
-    setEditSuccess(false);
+    setEditSuccess('');
     try {
       const token = await getToken();
       if (!token) {
@@ -305,6 +346,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       const payload: Record<string, any> = {
         submitterEmail: user?.primaryEmailAddress?.emailAddress || editEmail.trim(),
         categoryIds: editCategoryIds,
+        ...(editReason.trim() ? { reason: editReason.trim() } : {}),
       };
       Object.entries(editFields).forEach(([k, v]) => {
         if (v.trim()) payload[k] = v.trim();
@@ -319,25 +361,35 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        setEditError(err?.error || err?.message || 'Update failed. Please try again.');
+        setEditError(err?.error || err?.message || 'Update request failed. Please try again.');
         return;
       }
-      const updated = await res.json();
-      setActiveSpot(updated);
+      const data = await res.json();
+      if (data?.queued) {
+        setEditSuccess(data.message || 'Edit request submitted for admin approval.');
+        setEditOpen(false);
+        setEditFields({});
+        setEditReason('');
+        setEditEmail('');
+        return;
+      }
+
+      setActiveSpot(data);
       const stillInActiveCategory =
         !activeCategory ||
-        updated.categoryId === activeCategory.id ||
-        (Array.isArray(updated.categories) && updated.categories.some((c: any) => c.id === activeCategory.id));
+        data.categoryId === activeCategory.id ||
+        (Array.isArray(data.categories) && data.categories.some((c: any) => c.id === activeCategory.id));
 
       if (stillInActiveCategory) {
-        setSpots(prev => prev.map(s => s.id === updated.id ? updated : s));
+        setSpots(prev => prev.map(s => s.id === data.id ? data : s));
       } else {
-        const fallbackCat = categories.find(c => c.id === updated.categoryId) || updated.category;
+        const fallbackCat = categories.find(c => c.id === data.categoryId) || data.category;
         if (fallbackCat) setActiveCategory(fallbackCat);
       }
-      setEditSuccess(true);
+      setEditSuccess('Spot updated successfully.');
       setEditOpen(false);
       setEditFields({});
+      setEditReason('');
       setEditEmail('');
     } catch (err) {
       console.error('Edit failed:', err);
@@ -349,10 +401,11 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
   const handleDeleteSpot = async (spotId: string) => {
     if (!isSignedIn) {
-      setDeleteError('Please sign in to delete this spot.');
+      setDeleteError('Please sign in to submit a delete request.');
       return;
     }
     setDeleteError('');
+    setDeleteSuccess('');
     setDeleteLoading(true);
     try {
       const token = await getToken();
@@ -364,12 +417,23 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
       const res = await fetch(`${API_URL}/api/spots/${spotId}`, {
         method: 'DELETE',
         headers: {
+          'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
+        body: JSON.stringify({
+          ...(deleteReason.trim() ? { reason: deleteReason.trim() } : {}),
+        }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        setDeleteError(err?.error || err?.message || 'Failed to delete spot.');
+        setDeleteError(err?.error || err?.message || 'Failed to submit delete request.');
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (data?.queued) {
+        setDeleteSuccess(data.message || 'Delete request submitted for admin approval.');
+        setConfirmDelete(false);
+        setDeleteReason('');
         return;
       }
       setSpots(prev => prev.filter(s => s.id !== spotId));
@@ -407,6 +471,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
     if (targetCategory) setActiveCategory(targetCategory);
     setActiveSpot(spot);
     setShowFeed(false);
+    setShowGift(false);
     setShowWelcome(false);
     setMobileMenuOpen(false);
   };
@@ -414,6 +479,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   const goHome = () => {
     setShowWelcome(true);
     setShowFeed(false);
+    setShowGift(false);
     setActiveCity(null);
     setActiveSpot(null);
     setMobileMenuOpen(false);
@@ -421,9 +487,48 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
   const goFeed = () => {
     setShowFeed(true);
+    setShowGift(false);
     setShowWelcome(false);
     setActiveSpot(null);
     setMobileMenuOpen(false);
+  };
+
+  const goGift = () => {
+    setShowGift(true);
+    setShowFeed(false);
+    setShowWelcome(false);
+    setActiveSpot(null);
+    setMobileMenuOpen(false);
+  };
+
+  const handleOpenSpotFromSanta = (recSpot: SantaRecommendedSpot) => {
+    const targetCity = cities.find((c) => c.id === recSpot.cityId);
+    const targetCategory =
+      categories.find((c) => c.id === recSpot.categoryId) ||
+      categories.find((c) => c.name.toLowerCase() === recSpot.categoryName.toLowerCase());
+    if (targetCity) setActiveCity(targetCity);
+    if (targetCategory) setActiveCategory(targetCategory);
+    setActiveSpot({
+      id: recSpot.id,
+      name: recSpot.name,
+      area: recSpot.area,
+      cityId: recSpot.cityId,
+      categoryId: targetCategory?.id || recSpot.categoryId,
+      locationUrl: recSpot.locationUrl,
+      time: recSpot.time,
+      price: recSpot.price,
+      description: recSpot.description,
+      submitterHandle: recSpot.submitterHandle,
+      votes: recSpot.votes,
+      reviews: recSpot.topReview
+        ? [{ text: recSpot.topReview, submitterHandle: "local" }]
+        : [],
+    });
+    setShowFeed(false);
+    setShowGift(false);
+    setShowWelcome(false);
+    setMobileMenuOpen(false);
+    setSantaOpen(false);
   };
 
   if (screen === "add") {
@@ -436,7 +541,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
   }
 
   return (
-    <div className="w-full h-screen flex bg-black text-white font-sans overflow-hidden">
+    <div className="w-full h-dvh flex bg-black text-white font-sans overflow-hidden">
 
       {/* Mobile Overlay */}
       {mobileMenuOpen && (
@@ -451,29 +556,47 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
         <div className="p-4 pl-5 pb-2 flex items-center justify-between mt-2">
           <button
             onClick={goHome}
-            className="text-[11px] font-semibold tracking-widest text-[#888] hover:text-white uppercase transition-colors"
+            className="flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-[#888] hover:text-white uppercase transition-colors"
           >
-            BackdoorCity
+            {christmasEnabled && <ChristmasTreeIcon className="w-3.5 h-3.5 shrink-0" />}
+            <span>BackdoorCity</span>
+            {christmasEnabled && <FestiveDots className="ml-0.5" />}
           </button>
           <button className="md:hidden text-[#888] text-[18px]" onClick={() => setMobileMenuOpen(false)}>✕</button>
         </div>
 
-        {/* Primary Nav: Home, Community Feed, Add Spot */}
+        {/* Primary Nav: Home, Community Feed, Mystery Gift, AI Santa, Add Spot */}
         <div className="px-3 pt-1 pb-3 space-y-0.5 border-b border-[#222] mb-2">
           <button
             onClick={goHome}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showWelcome && !showFeed ? 'bg-[#222] text-white' : 'hover:bg-[#1a1a1a] text-[#888]'}`}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showWelcome && !showFeed && !showGift ? `bg-[#222] text-white ${christmasEnabled ? 'border-l-2 border-l-green-500' : ''}` : 'hover:bg-[#1a1a1a] text-[#888]'}`}
           >
-            <span className="text-[13px] opacity-90">❖</span>
+            <span className={`text-[13px] opacity-90 ${christmasEnabled && showWelcome && !showFeed && !showGift ? 'text-green-400' : ''}`}>❖</span>
             <span className="text-[13px] font-medium">home</span>
           </button>
           <button
             onClick={goFeed}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showFeed ? 'bg-[#222] text-white' : 'hover:bg-[#1a1a1a] text-[#888]'}`}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showFeed ? `bg-[#222] text-white ${christmasEnabled ? 'border-l-2 border-l-green-500' : ''}` : 'hover:bg-[#1a1a1a] text-[#888]'}`}
           >
-            <span className="text-[13px] opacity-90">✦</span>
+            <span className={`text-[13px] opacity-90 ${christmasEnabled && showFeed ? 'text-red-400' : ''}`}>✦</span>
             <span className="text-[13px] font-medium flex-1">community feed</span>
-            <span className="text-[10px] px-1.5 py-[1px] rounded bg-[#1f1f1f] text-[#aaa] border border-[#333]">live</span>
+            <span className={`text-[10px] px-1.5 py-[1px] rounded bg-[#1f1f1f] border ${christmasEnabled ? 'text-green-400 border-green-500/30' : 'text-[#aaa] border-[#333]'}`}>live</span>
+          </button>
+          <button
+            onClick={goGift}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${showGift ? `bg-[#222] text-white ${christmasEnabled ? 'border-l-2 border-l-red-500' : ''}` : 'hover:bg-[#1a1a1a] text-[#888] hover:text-white'}`}
+          >
+            <span className="text-[13px] opacity-90">🎁</span>
+            <span className="text-[13px] font-medium flex-1">mystery gift</span>
+            <span className={`text-[10px] px-1.5 py-[1px] rounded bg-[#1f1f1f] border ${christmasEnabled ? 'text-red-400 border-red-500/30' : 'text-[#aaa] border-[#333]'}`}>xmas</span>
+          </button>
+          <button
+            onClick={() => { setMobileMenuOpen(false); setSantaOpen(true); }}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-left transition-colors ${santaOpen ? `bg-[#222] text-white ${christmasEnabled ? 'border-l-2 border-l-green-500' : ''}` : 'hover:bg-[#1a1a1a] text-[#888] hover:text-white'}`}
+          >
+            <span className="text-[13px] opacity-90">🎅</span>
+            <span className="text-[13px] font-medium flex-1">ai santa</span>
+            <span className="text-[10px] px-1.5 py-[1px] rounded bg-[#1f1f1f] text-green-400 border border-green-500/30">ai</span>
           </button>
           <button
             onClick={() => { setMobileMenuOpen(false); setScreen("add"); }}
@@ -485,6 +608,23 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
               <span className="text-[10px] px-1.5 py-[1px] rounded bg-[#1a1a1a] text-[#777] border border-[#2a2a2a]">sign in</span>
             )}
           </button>
+          <button
+            onClick={() => { setMobileMenuOpen(false); setMessageModalOpen(true); }}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-left hover:bg-[#1a1a1a] text-[#888] hover:text-white transition-colors"
+          >
+            <span className="text-[13px] opacity-90">✉</span>
+            <span className="text-[13px] font-medium flex-1">send message</span>
+          </button>
+          {isSignedIn && isAdmin && (
+            <Link
+              href="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-left hover:bg-[#1a1a1a] text-[#888] hover:text-white transition-colors"
+            >
+              <span className="text-[13px] opacity-90">🛡️</span>
+              <span className="text-[13px] font-medium flex-1">admin dashboard</span>
+            </Link>
+          )}
         </div>
 
         <div className="px-5 pb-1.5 text-[10px] font-semibold tracking-widest text-[#555] uppercase">
@@ -537,11 +677,11 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 .filter(city => city.name.toLowerCase().includes(citySearch.toLowerCase()))
                 .sort((a, b) => (b._count?.spots ?? 0) - (a._count?.spots ?? 0))
                 .map(city => {
-                  const isActive = !showFeed && !showWelcome && activeCity?.id === city.id;
+                  const isActive = !showFeed && !showGift && !showWelcome && activeCity?.id === city.id;
                   return (
                     <div
                       key={city.id}
-                      onClick={() => { setActiveCity(city); setShowWelcome(false); setShowFeed(false); setActiveSpot(null); setMobileMenuOpen(false); }}
+                      onClick={() => { setActiveCity(city); setShowWelcome(false); setShowFeed(false); setShowGift(false); setActiveSpot(null); setMobileMenuOpen(false); }}
                       className={`flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer transition-colors ${isActive ? 'bg-[#222] text-white' : 'hover:bg-[#1a1a1a] text-[#888]'
                         }`}
                     >
@@ -559,6 +699,11 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
               )}
             </>
           )}
+        </div>
+
+        {/* Christmas Theme Toggle */}
+        <div className="px-3 pt-2 pb-2 border-t border-[#1d1d1d] bg-[#0e0e0e]">
+          <ChristmasToggle variant="sidebar" />
         </div>
 
         {/* Account / Auth Footer */}
@@ -594,8 +739,8 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
         </div>
       </div>
 
-      {/* Pane 2: Categories (Notes List) — hidden during welcome and community feed */}
-      {!showWelcome && !showFeed && (
+      {/* Pane 2: Categories (Notes List) — hidden during welcome, community feed, and gift builder */}
+      {!showWelcome && !showFeed && !showGift && (
         <div className="hidden md:flex w-[300px] shrink-0 bg-[#0a0a0a] border-r border-[#333] flex-col z-20">
           <div className="p-4 pl-5 border-b border-[#333] sticky top-0">
             <div className="text-[16px] font-medium text-white tracking-tight mb-4 flex items-center justify-between">
@@ -636,52 +781,81 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
         {/* Mobile Header (Always visible on small screens) */}
         <div className="md:hidden flex flex-col border-b border-[#333] bg-[#0a0a0a] sticky top-0 z-20">
-          <div className="flex items-center p-3 justify-between">
-            {/* Left Box */}
-            <div className="flex-1 flex justify-start min-w-0">
+          <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-2.5">
+            {/* Left: Menu / Back + Title */}
+            <div className="flex items-center gap-2.5 flex-1 min-w-0">
               {activeSpot ? (
-                <button onClick={() => setActiveSpot(null)} className="text-[#888] flex items-center gap-1 text-[14px]">
+                <button
+                  onClick={() => setActiveSpot(null)}
+                  className="shrink-0 text-[#aaa] hover:text-white flex items-center gap-1 text-[13px] font-medium py-1 pr-1"
+                >
                   ← Back
                 </button>
-              ) : !activeCity ? (
-                <button onClick={() => setMobileMenuOpen(true)} className="text-[#888] flex items-center gap-2 text-[14px] truncate">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0"><path d="M3 12h18M3 6h18M3 18h18" /></svg>
-                  <span className="truncate">Select City</span>
-                </button>
               ) : (
-                <button onClick={() => setMobileMenuOpen(true)} className="text-[#888] flex items-center gap-2 text-[14px] truncate">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0"><path d="M3 12h18M3 6h18M3 18h18" /></svg>
-                  <span className="truncate">Cities</span>
+                <button
+                  onClick={() => setMobileMenuOpen(true)}
+                  aria-label="Open navigation menu"
+                  className="shrink-0 text-[#aaa] hover:text-white p-1 -ml-1 rounded-md hover:bg-[#161616] transition-colors"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M3 12h18M3 6h18M3 18h18" />
+                  </svg>
                 </button>
               )}
+
+              <div className="text-[15px] font-semibold text-white truncate min-w-0">
+                {activeSpot
+                  ? activeSpot.name
+                  : showGift
+                    ? "Mystery Gift"
+                    : showFeed
+                      ? "Community Feed"
+                      : activeCity
+                        ? activeCity.name
+                        : "BackdoorCity"}
+              </div>
             </div>
 
-            {/* Center Box */}
-            <div className="text-[15px] font-medium text-white text-center truncate shrink-0 px-2 max-w-[50%]">
-              {activeSpot ? activeSpot.name : showFeed ? "Community Feed" : activeCity ? activeCity.name : "BackdoorCity"}
-            </div>
-
-            {/* Right Box */}
-            <div className="flex-1 flex justify-end items-center gap-2 min-w-0">
+            {/* Right: Compact Action Cluster (never wraps or overlaps title) */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <ChristmasToggle variant="compact" />
+              {!activeSpot && !showGift && (
+                <button
+                  onClick={goGift}
+                  className="text-[12px] w-7 h-7 flex items-center justify-center rounded-md border border-[#333] bg-[#111] text-[#ccc] hover:text-white hover:border-[#555] transition-colors"
+                  title="Gift a Mystery Day"
+                  aria-label="Mystery Gift"
+                >
+                  🎁
+                </button>
+              )}
               {!activeSpot && !showFeed && (
                 <button
                   onClick={goFeed}
-                  className="text-[12px] px-2.5 py-1 rounded border border-[#333] text-[#ccc] hover:text-white hover:border-[#555] transition-colors"
+                  className="text-[11px] font-medium px-2 py-1 rounded-md border border-[#333] bg-[#111] text-[#ccc] hover:text-white hover:border-[#555] transition-colors"
                 >
                   Feed
                 </button>
               )}
               {!activeSpot && (
-                <button onClick={() => setScreen("add")} className="text-[#888] hover:text-white transition-colors p-1">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>
+                <button
+                  onClick={() => setScreen("add")}
+                  aria-label="Add a spot"
+                  className="w-7 h-7 flex items-center justify-center rounded-md border border-[#333] bg-[#111] text-[#aaa] hover:text-white hover:border-[#555] transition-colors"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
                 </button>
               )}
               {authLoaded && (
                 isSignedIn ? (
-                  <UserButton />
+                  <div className="flex items-center pl-0.5">
+                    <UserButton />
+                  </div>
                 ) : (
                   <SignInButton mode="modal">
-                    <button className="text-[12px] px-2.5 py-1 rounded bg-white text-black font-medium">
+                    <button className="text-[11px] px-2.5 py-1 rounded-md bg-white text-black font-semibold">
                       Sign in
                     </button>
                   </SignInButton>
@@ -690,9 +864,14 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
             </div>
           </div>
         </div>
-        <div className={`relative z-10 flex-1 overflow-y-auto ${showFeed ? 'px-4 sm:px-6 md:px-10 py-6 md:py-12' : 'px-6 md:px-16 py-8 md:py-20'}`}>
-          <div className={`${showFeed ? 'max-w-[1120px]' : 'max-w-[720px]'} mx-auto`}>
-            {showFeed ? (
+        <div className={`relative z-10 flex-1 overflow-y-auto ${showFeed || showGift ? 'px-4 sm:px-6 md:px-10 py-6 md:py-12' : 'px-6 md:px-16 py-8 md:py-20'}`}>
+          <div className={`${showFeed || showGift ? 'max-w-[1120px]' : 'max-w-[720px]'} mx-auto`}>
+            {showGift ? (
+              <MysteryGiftBuilder
+                cities={cities}
+                initialCityId={activeCity?.id}
+              />
+            ) : showFeed ? (
               <CommunityFeedScreen
                 cities={cities}
                 categories={categories}
@@ -712,7 +891,15 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
               <div className="animate-in fade-in duration-500">
                 {/* Hero */}
                 <div className="mb-14">
-                  <div className="text-[11px] font-semibold tracking-[0.25em] text-[#555] uppercase mb-4">backdoorcity</div>
+                  <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                    <div className="text-[11px] font-semibold tracking-[0.25em] text-[#555] uppercase">backdoorcity</div>
+                    {christmasEnabled && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0a0a0a] border border-[#2a2a2a] text-[10px] font-medium tracking-wider uppercase text-[#ccc]">
+                        <FestiveDots />
+                        <span>holiday look</span>
+                      </span>
+                    )}
+                  </div>
                   <h1 className="text-[48px] font-bold text-white tracking-tight leading-[1.1] mb-5">
                     India's underground<br />city guide.
                   </h1>
@@ -728,6 +915,23 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                       <span>✦</span>
                       <span>Community Feed</span>
                       <span>→</span>
+                    </button>
+
+                    <button
+                      onClick={goGift}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#333] bg-[#0a0a0a] text-[14px] font-semibold text-white hover:border-red-500/50 hover:bg-[#141414] transition-colors w-fit"
+                    >
+                      <span>🎁</span>
+                      <span>Gift a Mystery Day</span>
+                      <FestiveDots />
+                    </button>
+
+                    <button
+                      onClick={() => setSantaOpen(true)}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#333] bg-[#0a0a0a] text-[14px] font-semibold text-white hover:border-green-500/50 hover:bg-[#141414] transition-colors w-fit"
+                    >
+                      <span>🎅</span>
+                      <span>Ask AI Santa</span>
                     </button>
 
                     {authLoaded && !isSignedIn && (
@@ -798,12 +1002,12 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   <div className="text-[11px] font-semibold tracking-[0.2em] text-[#555] uppercase mb-6">How it works</div>
                   <div className="space-y-5">
                     {[
-                      { step: '01', label: 'Pick a city', desc: 'Choose a city from the left sidebar. Cities with the most spots are at the top.' },
-                      { step: '02', label: 'Browse categories', desc: 'Select a category — Food, Cafés, Hidden Gems, Nightlife, and more.' },
-                      { step: '03', label: 'Open a spot', desc: 'Click any spot to read the full description, location, price range, and community reviews.' },
-                    ].map(({ step, label, desc }) => (
+                      { step: '01', label: 'Pick a city', desc: 'Choose a city from the left sidebar. Cities with the most spots are at the top.', xmasColor: 'text-green-400/90' },
+                      { step: '02', label: 'Browse categories', desc: 'Select a category — Food, Cafés, Hidden Gems, Nightlife, and more.', xmasColor: 'text-red-400/90' },
+                      { step: '03', label: 'Open a spot', desc: 'Click any spot to read the full description, location, price range, and community reviews.', xmasColor: 'text-white/90' },
+                    ].map(({ step, label, desc, xmasColor }) => (
                       <div key={step} className="flex gap-5 items-start">
-                        <div className="text-[12px] font-mono text-[#444] w-6 shrink-0 mt-0.5">{step}</div>
+                        <div className={`text-[12px] font-mono w-6 shrink-0 mt-0.5 ${christmasEnabled ? xmasColor : 'text-[#444]'}`}>{step}</div>
                         <div>
                           <div className="text-[15px] font-semibold text-white mb-1">{label}</div>
                           <div className="text-[13px] text-[#666] leading-relaxed">{desc}</div>
@@ -818,13 +1022,13 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   <div className="text-[11px] font-semibold tracking-[0.2em] text-[#555] uppercase mb-6">What you can do</div>
                   <div className="grid grid-cols-2 gap-4">
                     {[
-                      { icon: '＋', label: 'Add a spot', desc: 'Know a great place? Hit the + button on any city and submit it. Your email stays private.' },
-                      { icon: '▲', label: 'Upvote', desc: 'Vouch for a spot you love. High-vote spots rise to the top of their category.' },
-                      { icon: '▼', label: 'Remove vote', desc: 'Changed your mind? You can undo your upvote anytime.' },
-                      { icon: '✎', label: 'Leave a review', desc: 'Add a personal note or tip to any spot. Use your @handle or stay anonymous.' },
-                    ].map(({ icon, label, desc }) => (
+                      { icon: '＋', label: 'Add a spot', desc: 'Know a great place? Hit the + button on any city and submit it. Your email stays private.', xmasColor: 'text-red-400' },
+                      { icon: '▲', label: 'Upvote', desc: 'Vouch for a spot you love. High-vote spots rise to the top of their category.', xmasColor: 'text-green-400' },
+                      { icon: '▼', label: 'Remove vote', desc: 'Changed your mind? You can undo your upvote anytime.', xmasColor: 'text-white' },
+                      { icon: '✎', label: 'Leave a review', desc: 'Add a personal note or tip to any spot. Use your @handle or stay anonymous.', xmasColor: 'text-red-400' },
+                    ].map(({ icon, label, desc, xmasColor }) => (
                       <div key={label} className="bg-[#0a0a0a] border border-[#222] rounded-md p-5 hover:border-[#333] transition-colors">
-                        <div className="text-[18px] mb-3 text-[#555]">{icon}</div>
+                        <div className={`text-[18px] mb-3 ${christmasEnabled ? xmasColor : 'text-[#555]'}`}>{icon}</div>
                         <div className="text-[14px] font-semibold text-white mb-1.5">{label}</div>
                         <div className="text-[12px] text-[#666] leading-relaxed">{desc}</div>
                       </div>
@@ -835,12 +1039,20 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 {/* CTA */}
                 <div className="border-t border-[#222] pt-8 flex flex-wrap items-center justify-between gap-4">
                   <div className="text-[13px] text-[#555]">← Pick a city from the sidebar to get started</div>
-                  <button
-                    onClick={goFeed}
-                    className="text-[13px] text-white hover:underline underline-offset-4 decoration-[#555]"
-                  >
-                    Or browse the Community Feed →
-                  </button>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button
+                      onClick={() => setMessageModalOpen(true)}
+                      className="text-[13px] text-[#888] hover:text-white transition-colors"
+                    >
+                      ✉ Send us a message
+                    </button>
+                    <button
+                      onClick={goFeed}
+                      className="text-[13px] text-white hover:underline underline-offset-4 decoration-[#555]"
+                    >
+                      Browse Community Feed →
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : !activeSpot ? (
@@ -909,7 +1121,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 {/* Breadcrumb + Edit/Delete toggles */}
                 <div className="mb-8 text-[13px] font-medium text-[#666] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="cursor-pointer hover:text-white transition-colors" onClick={() => { setActiveSpot(null); setEditOpen(false); setEditSuccess(false); setConfirmDelete(false); setDeleteError(''); setAuthPromptAction(null); }}>
+                    <span className="cursor-pointer hover:text-white transition-colors" onClick={() => { setActiveSpot(null); setEditOpen(false); setEditSuccess(''); setDeleteSuccess(''); setConfirmDelete(false); setDeleteError(''); setAuthPromptAction(null); }}>
                       {activeCategory?.name}
                     </span>
                     <span>/</span>
@@ -940,12 +1152,14 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                               : [];
                           setEditCategoryIds(currentCats);
                           setEditEmail('');
+                          setEditReason('');
                           setEditError('');
-                          setEditSuccess(false);
+                          setEditSuccess('');
                         }
                         setAuthPromptAction(null);
                         setConfirmDelete(false);
                         setDeleteError('');
+                        setDeleteSuccess('');
                         setEditOpen(o => !o);
                       }}
                       className={`text-[13px] font-medium px-3 py-1 rounded border transition-colors ${editOpen
@@ -968,23 +1182,30 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                           setAuthPromptAction(null);
                           setEditOpen(false);
                           setDeleteError('');
+                          setDeleteSuccess('');
                           setConfirmDelete(true);
                         }}
                         className="text-[13px] font-medium px-3 py-1 rounded border border-[#333] text-[#888] hover:text-red-400 hover:border-red-400/50 transition-colors"
                       >
-                        Delete
+                        Request Delete
                       </button>
                     ) : (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <input
+                          value={deleteReason}
+                          onChange={(e) => setDeleteReason(e.target.value)}
+                          placeholder="Reason (optional)"
+                          className="bg-black border border-[#333] rounded px-2.5 py-1 text-[12px] text-white outline-none focus:border-[#555] w-[150px]"
+                        />
                         <button
                           onClick={() => handleDeleteSpot(activeSpot.id)}
                           disabled={deleteLoading}
                           className="text-[12px] font-semibold px-3 py-1 rounded bg-red-500/20 text-red-300 border border-red-500/40 hover:bg-red-500/30 transition-colors disabled:opacity-50"
                         >
-                          {deleteLoading ? 'Deleting…' : 'Confirm delete'}
+                          {deleteLoading ? 'Sending…' : 'Send delete request'}
                         </button>
                         <button
-                          onClick={() => { setConfirmDelete(false); setDeleteError(''); }}
+                          onClick={() => { setConfirmDelete(false); setDeleteReason(''); setDeleteError(''); }}
                           disabled={deleteLoading}
                           className="text-[12px] px-2.5 py-1 rounded border border-[#333] text-[#888] hover:text-white transition-colors"
                         >
@@ -1024,6 +1245,12 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                 {deleteError && (
                   <div className="mb-6 text-[13px] text-red-400 border border-red-400/30 bg-red-400/5 rounded px-4 py-2">
                     {deleteError}
+                  </div>
+                )}
+
+                {deleteSuccess && (
+                  <div className="mb-6 text-[13px] text-green-400 border border-green-400/30 bg-green-400/5 rounded px-4 py-2">
+                    ✓ {deleteSuccess}
                   </div>
                 )}
 
@@ -1101,6 +1328,16 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                       </div>
                       */}
 
+                      <div className="flex gap-4 items-start">
+                        <label className="text-[13px] text-[#666] w-[110px] pt-1.5 shrink-0">Note for admin</label>
+                        <input
+                          value={editReason}
+                          onChange={e => setEditReason(e.target.value)}
+                          placeholder="Why should this be updated? (optional)"
+                          className="flex-1 bg-black border border-[#333] rounded px-3 py-2 text-[13px] text-white outline-none focus:border-[#666] transition-colors"
+                        />
+                      </div>
+
                       {editError && <div className="text-[12px] text-red-400">{editError}</div>}
 
                       <div className="flex justify-end">
@@ -1109,7 +1346,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                           disabled={editLoading}
                           className="px-5 py-2 bg-white text-black text-[13px] font-bold rounded hover:bg-[#eee] transition-colors disabled:opacity-50"
                         >
-                          {editLoading ? 'Saving…' : 'Save changes'}
+                          {editLoading ? 'Submitting…' : 'Submit edit request'}
                         </button>
                       </div>
                     </div>
@@ -1118,7 +1355,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
 
                 {editSuccess && (
                   <div className="mb-6 text-[13px] text-green-400 border border-green-400/30 bg-green-400/5 rounded px-4 py-2">
-                    ✓ Spot updated successfully.
+                    ✓ {editSuccess}
                   </div>
                 )}
 
@@ -1138,7 +1375,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                   <h1 className="text-[40px] font-bold text-white tracking-tight leading-[1.2] mb-4">{activeSpot.name}</h1>
 
                   {(() => {
-                    const spotCategories: any[] =
+                    const rawSpotCategories: any[] =
                       Array.isArray(activeSpot.categories) && activeSpot.categories.length > 0
                         ? activeSpot.categories
                         : activeSpot.category
@@ -1146,6 +1383,7 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
                           : activeCategory
                             ? [activeCategory]
                             : [];
+                    const spotCategories = filterVisibleCategories(rawSpotCategories);
                     if (spotCategories.length === 0) return null;
                     return (
                       <div className="flex flex-wrap items-center gap-2 mb-6">
@@ -1358,6 +1596,19 @@ export default function AppContainer({ slug }: { slug?: string[] }) {
           </div>
         </div>
       </div>
+
+      <AiSantaWidget
+        open={santaOpen}
+        onOpenChange={setSantaOpen}
+        cities={cities}
+        activeCityId={activeCity?.id}
+        onSelectSpot={handleOpenSpotFromSanta}
+      />
+
+      <MessageModal
+        open={messageModalOpen}
+        onClose={() => setMessageModalOpen(false)}
+      />
     </div>
   );
 }

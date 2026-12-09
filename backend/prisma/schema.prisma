@@ -83,3 +83,48 @@ model Vote {
 
   @@unique([spotId, email])
 }
+
+model MysteryGift {
+  id            String   @id @default(uuid())
+  shortCode     String   @unique
+  cityId        String
+  cityName      String
+  vibe          String
+  title         String
+  recipientName String
+  senderName    String
+  note          String
+  stopsJson     Json
+  openedCount   Int      @default(0)
+  createdAt     DateTime @default(now())
+}
+
+model SpotRequest {
+  id              String    @id @default(uuid())
+  type            String    // "EDIT" | "DELETE"
+  status          String    @default("PENDING") // "PENDING" | "APPROVED" | "REJECTED"
+  spotId          String
+  spotName        String
+  spotArea        String
+  cityName        String
+  requesterEmail  String
+  requesterHandle String?
+  reason          String?
+  payloadJson     Json?
+  reviewedBy      String?
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model UserMessage {
+  id           String   @id @default(uuid())
+  senderName   String?
+  senderHandle String?
+  senderEmail  String?
+  topic        String   @default("General")
+  message      String
+  status       String   @default("UNREAD") // "UNREAD" | "READ" | "RESOLVED"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

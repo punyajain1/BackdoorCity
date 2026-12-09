@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { SignInButton, SignUpButton, useAuth, useUser } from "@clerk/nextjs";
+import { ChristmasTreeIcon, FestiveDots, useChristmasTheme } from "@/components/ui/ChristmasTheme";
 import { API_URL } from "@/lib/api";
+import { filterVisibleCategories } from "@/lib/categories";
 
 export interface FeedCity {
   id: string;
@@ -46,7 +48,25 @@ export interface FeedSpot {
   createdAt?: string;
 }
 
-type SortOption = "newest" | "oldest" | "top" | "discussed";
+type SortOption = "recent" | "newest" | "oldest" | "top" | "discussed";
+
+const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
+const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+function isWithinLast15Days(dateStr?: string): boolean {
+  if (!dateStr) return false;
+  const ts = new Date(dateStr).getTime();
+  if (Number.isNaN(ts)) return false;
+  return Date.now() - ts <= FIFTEEN_DAYS_MS;
+}
+
+function isWithinLast24Hours(dateStr?: string): boolean {
+  if (!dateStr) return false;
+  const ts = new Date(dateStr).getTime();
+  if (Number.isNaN(ts)) return false;
+  const diff = Date.now() - ts;
+  return diff >= 0 && diff <= TWENTY_FOUR_HOURS_MS;
+}
 
 interface CommunityFeedScreenProps {
   cities: FeedCity[];
@@ -76,7 +96,7 @@ function formatRelativeDate(dateStr?: string): { label: string; isNew: boolean }
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  const isNew = diffDays < 7;
+  const isNew = diffMs >= 0 && diffMs < TWENTY_FOUR_HOURS_MS;
 
   if (diffMins < 1) return { label: "just now", isNew };
   if (diffMins < 60) return { label: `${diffMins}m ago`, isNew };
@@ -155,8 +175,9 @@ export default function CommunityFeedScreen({
 }: CommunityFeedScreenProps) {
   const { isLoaded: authLoaded, isSignedIn } = useUser();
   const { getToken } = useAuth();
+  const { enabled: christmasEnabled } = useChristmasTheme();
 
-  const [sort, setSort] = useState<SortOption>("newest");
+  const [sort, setSort] = useState<SortOption>("recent");
   const [selectedCityId, setSelectedCityId] = useState<string>("all");
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("all");
   const [searchInput, setSearchInput] = useState<string>("");
@@ -177,6 +198,7 @@ export default function CommunityFeedScreen({
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteCardError, setDeleteCardError] = useState<Record<string, string>>({});
+  const [deleteCardSuccess, setDeleteCardSuccess] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -206,15 +228,18 @@ export default function CommunityFeedScreen({
         const allSpots: FeedSpot[] = await fallbackRes.json();
 
         const q = debouncedSearch.toLowerCase();
-        const filtered = q
-          ? allSpots.filter(
-            (s) =>
-              s.name.toLowerCase().includes(q) ||
-              s.area.toLowerCase().includes(q) ||
-              (s.description || "").toLowerCase().includes(q) ||
-              (s.submitterHandle || "").toLowerCase().includes(q)
-          )
-          : allSpots;
+        const filtered = allSpots.filter((s) => {
+          if (!isWithinLast15Days(s.createdAt)) return false;
+          if (sort === "newest" && !isWithinLast24Hours(s.createdAt)) return false;
+          if (sort === "oldest" && isWithinLast24Hours(s.createdAt)) return false;
+          if (!q) return true;
+          return (
+            s.name.toLowerCase().includes(q) ||
+            s.area.toLowerCase().includes(q) ||
+            (s.description || "").toLowerCase().includes(q) ||
+            (s.submitterHandle || "").toLowerCase().includes(q)
+          );
+        });
 
         filtered.sort((a, b) => {
           if (sort === "oldest") {
@@ -243,7 +268,13 @@ export default function CommunityFeedScreen({
       }
 
       const data = await res.json();
-      const fetchedItems: FeedSpot[] = data.items || [];
+      const rawFetched: FeedSpot[] = data.items || [];
+      const fetchedItems = rawFetched.filter((s) => {
+        if (!isWithinLast15Days(s.createdAt)) return false;
+        if (sort === "newest") return isWithinLast24Hours(s.createdAt);
+        if (sort === "oldest") return !isWithinLast24Hours(s.createdAt);
+        return true;
+      });
       return {
         items: fetchedItems,
         total: data.total ?? fetchedItems.length,
@@ -399,11 +430,21 @@ export default function CommunityFeedScreen({
           Authorization: `Bearer ${token}`,
         },
       });
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
         setDeleteCardError((prev) => ({
           ...prev,
-          [spotId]: errData?.error || "Failed to delete spot.",
+          [spotId]: data?.error || "Failed to delete spot.",
+        }));
+        return;
+      }
+      if (data?.queued) {
+        setConfirmDeleteId(null);
+        setDeleteCardSuccess((prev) => ({
+          ...prev,
+          [spotId]:
+            data?.message ||
+            "Delete request sent to admin for review.",
         }));
         return;
       }
@@ -433,8 +474,9 @@ export default function CommunityFeedScreen({
   };
 
   const sortOptions: { id: SortOption; label: string }[] = [
-    { id: "newest", label: "New additions" },
-    { id: "oldest", label: "Old additions" },
+    { id: "recent", label: "Last 15 days" },
+    { id: "newest", label: "New additions (24h)" },
+    { id: "oldest", label: "Earlier (1–15d)" },
     { id: "top", label: "Top voted" },
     { id: "discussed", label: "Most discussed" },
   ];
@@ -447,9 +489,17 @@ export default function CommunityFeedScreen({
         <div className="lg:col-span-8 rounded-2xl border border-[#242424] bg-[#0a0a0a] p-6 md:p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="text-[11px] font-semibold tracking-[0.25em] text-[#666] uppercase">
-                community feed
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-semibold tracking-[0.25em] text-[#666] uppercase">
+                  community feed
+                </span>
+                {christmasEnabled && (
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#111] border border-[#2a2a2a] text-[10px] font-medium text-[#ccc]">
+                    <ChristmasTreeIcon className="w-3 h-3" />
+                    <FestiveDots />
+                  </span>
+                )}
+              </div>
               {!loading && (
                 <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#151515] border border-[#2a2a2a] text-[#999]">
                   {total} {total === 1 ? "spot" : "spots"}
@@ -460,7 +510,9 @@ export default function CommunityFeedScreen({
               Community Feed
             </h1>
             <p className="text-[14px] text-[#888] leading-relaxed max-w-[540px]">
-              New discoveries and classic additions across Indian cities — upvote the spots you vouch for and drop notes directly in the grid.
+              Spots added in the last 15 days across Indian cities — upvote the ones you vouch for
+              and drop notes directly in the grid. Anything from the last 24 hours is marked{" "}
+              <span className="text-white font-medium">New</span>.
             </p>
           </div>
 
@@ -501,7 +553,7 @@ export default function CommunityFeedScreen({
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-semibold tracking-wider uppercase text-[#777]">
-                Fresh Drops
+                Last 24 Hours
               </span>
               <span
                 className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${sort === "newest"
@@ -515,7 +567,7 @@ export default function CommunityFeedScreen({
             <div>
               <div className="text-[16px] font-bold text-white mb-0.5">New additions</div>
               <div className="text-[12px] text-[#777] leading-snug">
-                Latest spots submitted by locals
+                Only spots added in the last 24 hours
               </div>
             </div>
           </button>
@@ -529,7 +581,7 @@ export default function CommunityFeedScreen({
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-semibold tracking-wider uppercase text-[#777]">
-                From the Archive
+                1–15 Days Ago
               </span>
               <span
                 className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${sort === "oldest"
@@ -537,13 +589,13 @@ export default function CommunityFeedScreen({
                   : "bg-[#161616] text-[#888] border border-[#2a2a2a]"
                   }`}
               >
-                ◷ Classic
+                ◷ Earlier
               </span>
             </div>
             <div>
-              <div className="text-[16px] font-bold text-white mb-0.5">Old additions</div>
+              <div className="text-[16px] font-bold text-white mb-0.5">Earlier this fortnight</div>
               <div className="text-[12px] text-[#777] leading-snug">
-                Early &amp; foundational city gems
+                Recent spots from the past 15 days
               </div>
             </div>
           </button>
@@ -659,14 +711,26 @@ export default function CommunityFeedScreen({
       ) : items.length === 0 ? (
         <div className="bg-[#0a0a0a] border border-[#222] rounded-2xl p-12 text-center">
           <div className="text-[16px] text-white font-semibold mb-1.5">
-            No spots match this feed view
+            {sort === "newest"
+              ? "No new additions in the last 24 hours"
+              : "No spots from the last 15 days match this view"}
           </div>
           <div className="text-[13px] text-[#666] mb-6">
             {hasActiveFilters
               ? "Try clearing your search or filters, or add the first spot here."
-              : "Be the first to contribute a spot to the community."}
+              : sort === "newest"
+                ? "Switch to Last 15 days or add a fresh spot to the community."
+                : "Be the first to contribute a spot in the last 15 days."}
           </div>
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {sort === "newest" && (
+              <button
+                onClick={() => setSort("recent")}
+                className="px-4 py-2 rounded-lg border border-[#333] text-[13px] text-white hover:border-[#555] transition-colors"
+              >
+                View last 15 days
+              </button>
+            )}
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
@@ -696,12 +760,13 @@ export default function CommunityFeedScreen({
               const isCommentsOpen = expandedComments.has(spot.id);
               const isVerified = Boolean(spot.verified) || currentVotes >= 10;
               const { label: dateLabel, isNew } = formatRelativeDate(spot.createdAt);
-              const spotCategories =
+              const rawSpotCategories =
                 Array.isArray(spot.categories) && spot.categories.length > 0
                   ? spot.categories
                   : spot.category
                     ? [spot.category]
                     : [];
+              const spotCategories = filterVisibleCategories(rawSpotCategories);
               const descriptionText = spot.description || spot.desc;
 
               return (
@@ -723,23 +788,17 @@ export default function CommunityFeedScreen({
                           <span>{spot.city.name}</span>
                         </button>
                       )}
-                      {spotCategories.map((cat) => {
-                        const label =
-                          cat.name?.includes("Co-working") || cat.name === "Co Working"
-                            ? "Co Working Space"
-                            : cat.name;
-                        return (
-                          <button
-                            key={cat.id}
-                            onClick={() => setSelectedCategoryId(cat.id)}
-                            title={`Filter by ${label}`}
-                            className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-[#141414] border border-[#282828] text-[#999] hover:border-[#444] hover:text-white transition-colors"
-                          >
-                            <span className="grayscale">{cat.icon}</span>
-                            <span>{label}</span>
-                          </button>
-                        );
-                      })}
+                      {spotCategories.map((cat) => (
+                        <button
+                          key={cat.id}
+                          onClick={() => setSelectedCategoryId(cat.id)}
+                          title={`Filter by ${cat.name}`}
+                          className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-[#141414] border border-[#282828] text-[#999] hover:border-[#444] hover:text-white transition-colors"
+                        >
+                          <span className="grayscale">{cat.icon}</span>
+                          <span>{cat.name}</span>
+                        </button>
+                      ))}
                       {isVerified && (
                         <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md bg-white/10 border border-white/20 text-white font-medium">
                           ✓ Verified
@@ -934,6 +993,11 @@ export default function CommunityFeedScreen({
                     {deleteCardError[spot.id] && (
                       <div className="text-[11px] text-red-400 mt-2">
                         {deleteCardError[spot.id]}
+                      </div>
+                    )}
+                    {deleteCardSuccess[spot.id] && (
+                      <div className="text-[11px] text-emerald-400 mt-2">
+                        {deleteCardSuccess[spot.id]}
                       </div>
                     )}
 

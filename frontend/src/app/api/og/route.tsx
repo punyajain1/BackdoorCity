@@ -7,12 +7,17 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
 
+    const type = searchParams.get('type');
     const title = searchParams.get('title');
     const area = searchParams.get('area');
     const category = searchParams.get('category');
     const city = searchParams.get('city');
+    const to = searchParams.get('to');
+    const from = searchParams.get('from');
+    const stops = searchParams.get('stops');
 
-    const isSpot = title && area && category;
+    const isGift = type === 'gift';
+    const isSpot = !isGift && title && area && category;
 
     return new ImageResponse(
       (
@@ -27,21 +32,51 @@ export async function GET(req: NextRequest) {
             backgroundColor: '#0a0a0a',
             padding: '80px',
             fontFamily: 'system-ui, sans-serif',
+            borderTop: isGift ? '8px solid #dc2626' : undefined,
+            borderBottom: isGift ? '8px solid #16a34a' : undefined,
           }}
         >
           {/* Top Logo / Brand */}
           <div
             style={{
               display: 'flex',
+              width: '100%',
+              justifyContent: 'space-between',
               alignItems: 'center',
-              fontSize: 32,
-              fontWeight: 800,
-              letterSpacing: '0.25em',
-              color: '#ffffff',
-              textTransform: 'uppercase',
             }}
           >
-            backdoorcity
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                fontSize: 32,
+                fontWeight: 800,
+                letterSpacing: '0.25em',
+                color: '#ffffff',
+                textTransform: 'uppercase',
+              }}
+            >
+              backdoorcity
+            </div>
+            {isGift && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  fontSize: 26,
+                  fontWeight: 700,
+                  color: '#ffffff',
+                  border: '2px solid #333333',
+                  borderRadius: '9999px',
+                  padding: '10px 24px',
+                  backgroundColor: '#111111',
+                }}
+              >
+                <span>🎁</span>
+                <span>CHRISTMAS MYSTERY CARD</span>
+              </div>
+            )}
           </div>
 
           {/* Main Content */}
@@ -52,7 +87,47 @@ export async function GET(req: NextRequest) {
               justifyContent: 'center',
             }}
           >
-            {isSpot ? (
+            {isGift ? (
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    fontSize: 36,
+                    color: '#22c55e',
+                    marginBottom: 18,
+                    fontWeight: 600,
+                  }}
+                >
+                  {`For ${to || 'You'} · From ${from || 'Secret Santa'}`}
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    fontSize: 76,
+                    fontWeight: 800,
+                    letterSpacing: '-0.02em',
+                    color: '#ffffff',
+                    lineHeight: 1.12,
+                    marginBottom: 22,
+                  }}
+                >
+                  {title || `Mystery Day in ${city || 'the City'}`}
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    fontSize: 40,
+                    fontWeight: 500,
+                    color: '#aaaaaa',
+                  }}
+                >
+                  {`${stops || '3'} secret stops in ${city || 'India'} · Tap to unwrap`}
+                </div>
+              </div>
+            ) : isSpot ? (
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <div
                   style={{
@@ -138,7 +213,7 @@ export async function GET(req: NextRequest) {
                 Curated by locals.
              </div>
              <div style={{ display: 'flex', fontSize: 32, color: '#555', fontFamily: 'monospace' }}>
-                {isSpot ? 'share/spot' : 'explore/city'}
+                {isGift ? 'gift/unwrap' : isSpot ? 'share/spot' : 'explore/city'}
              </div>
           </div>
         </div>

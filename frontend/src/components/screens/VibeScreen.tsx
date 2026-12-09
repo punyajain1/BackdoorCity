@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { PageLayout, PageHeader, SectionLabel, Breadcrumb } from "@/components/ui/Shared";
 import { API_URL } from "@/lib/api";
+import { filterVisibleCategories } from "@/lib/categories";
 
 interface Props {
   city: any;
@@ -16,7 +17,7 @@ export default function VibeScreen({ city, onBack, onVibeSelect }: Props) {
     fetch(`${API_URL}/api/categories`)
       .then(res => res.json())
       .then(data => {
-        setCategories(data);
+        setCategories(filterVisibleCategories(data));
         setLoading(false);
       })
       .catch(console.error);

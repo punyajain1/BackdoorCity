@@ -3,7 +3,9 @@
 import { useState, useEffect } from "react";
 import { SignInButton, SignUpButton, UserButton, useAuth, useUser } from "@clerk/nextjs";
 import { PageLayout, PageHeader, Breadcrumb } from "@/components/ui/Shared";
+import { ChristmasToggle } from "@/components/ui/ChristmasTheme";
 import { API_URL } from "@/lib/api";
+import { filterVisibleCategories } from "@/lib/categories";
 
 interface CityOption {
   id: string;
@@ -58,11 +60,7 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
     fetch(`${API_URL}/api/categories`)
       .then(res => res.json())
       .then((data: CategoryOption[]) => {
-        const mapped = data.map((c) =>
-          c.name.includes("Co-working") || c.name === "Co Working"
-            ? { ...c, name: "Co Working Space" }
-            : c
-        );
+        const mapped = filterVisibleCategories(data);
         setCategories(mapped);
         if (mapped.length) setCategoryIds([mapped[0].id]);
       })
@@ -131,7 +129,10 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
   if (!isLoaded) {
     return (
       <PageLayout>
-        <Breadcrumb items={[{ label: "← back", onClick: onBack }]} />
+        <div className="flex items-start justify-between gap-4">
+          <Breadcrumb items={[{ label: "← back", onClick: onBack }]} />
+          <ChristmasToggle variant="compact" />
+        </div>
         <div className="py-12 text-[14px] text-[#888]">Checking sign-in status...</div>
       </PageLayout>
     );
@@ -140,7 +141,10 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
   if (!isSignedIn) {
     return (
       <PageLayout>
-        <Breadcrumb items={[{ label: "← back", onClick: onBack }]} />
+        <div className="flex items-start justify-between gap-4">
+          <Breadcrumb items={[{ label: "← back", onClick: onBack }]} />
+          <ChristmasToggle variant="compact" />
+        </div>
         <PageHeader
           icon="🔒"
           title="Sign in to add a spot"
@@ -171,9 +175,12 @@ export default function AddSpotScreen({ onBack, onSpotAdded }: Props) {
 
   return (
     <PageLayout>
-      <Breadcrumb items={[
-        { label: "← back", onClick: step === 1 ? onBack : () => setStep(1) }
-      ]} />
+      <div className="flex items-start justify-between gap-4">
+        <Breadcrumb items={[
+          { label: "← back", onClick: step === 1 ? onBack : () => setStep(1) }
+        ]} />
+        <ChristmasToggle variant="compact" />
+      </div>
       {step === 1 && (
         <>
           <PageHeader icon="✏️" title="Add a spot" sub="Who's adding this?" />

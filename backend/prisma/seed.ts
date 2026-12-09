@@ -16,8 +16,6 @@ async function main() {
   const categoriesData = [
     { name: 'Food', icon: '🥘' },
     { name: 'Coffee', icon: '☕' },
-    { name: 'Gyms', icon: '🏋️' },
-    { name: 'Co Working', icon: '💻' },
     { name: 'Drinks?', icon: '🪩' },
     { name: 'Gedi Routes', icon: '🏎️' },
     { name: 'Date Plans', icon: '💐' },

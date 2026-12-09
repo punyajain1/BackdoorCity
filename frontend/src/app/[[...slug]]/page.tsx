@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import AppContainer from "@/components/screens/AppContainer";
 import { API_URL } from "@/lib/api";
+import { filterVisibleCategories } from "@/lib/categories";
 
 const toSlug = (str: string) => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     if (!citiesRes.ok || !catsRes.ok) return defaultMeta;
 
     const cities = await citiesRes.json();
-    const categories = await catsRes.json();
+    const categories = filterVisibleCategories<{ id: string; name: string }>(await catsRes.json());
 
     const city = cities.find((c: any) => toSlug(c.name) === slug[0]);
     const category = categories.find((c: any) => toSlug(c.name) === slug[1]);

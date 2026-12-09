@@ -19,3 +19,62 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-sans);
 }
+
+@keyframes xmas-snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--xmas-sway, 16px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105vh, 0);
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes xmas-confetti-drop {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 340px, 0) rotate(520deg);
+    opacity: 0;
+  }
+}
+
+.xmas-snowflake {
+  animation-name: xmas-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.xmas-twinkle {
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-confetti {
+  animation-name: xmas-confetti-drop;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snowflake,
+  .xmas-twinkle,
+  .xmas-confetti {
+    animation: none !important;
+  }
+}
