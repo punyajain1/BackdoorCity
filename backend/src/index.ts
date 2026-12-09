@@ -273,8 +273,8 @@ async function requireClerkAuth(
     return null;
   }
 
-  const clerkSecretKey = process.env.CLERK_SECRET_KEY;
-  const clerkJwtKey = process.env.CLERK_JWT_KEY;
+  const clerkSecretKey = process.env.CLERK_SECRET_KEY?.trim();
+  const clerkJwtKey = process.env.CLERK_JWT_KEY?.trim();
 
   if (!clerkSecretKey && !clerkJwtKey) {
     res.status(500).json({ error: 'Authentication is not configured on the server (missing CLERK_SECRET_KEY).' });
@@ -285,11 +285,22 @@ async function requireClerkAuth(
     const verifiedPayload = await verifyToken(token, {
       secretKey: clerkSecretKey,
       jwtKey: clerkJwtKey,
+      clockSkewInMs: 60_000,
     });
     return { sub: verifiedPayload?.sub ? String(verifiedPayload.sub) : undefined, clerkSecretKey };
-  } catch (authError) {
+  } catch (authError: any) {
+    const reason =
+      typeof authError?.reason === 'string'
+        ? authError.reason
+        : typeof authError?.message === 'string'
+        ? authError.message
+        : '';
     console.warn('Clerk token verification failed:', authError);
-    res.status(401).json({ error: 'Invalid or expired session. Please sign in again.' });
+    res.status(401).json({
+      error: reason
+        ? `Invalid or expired session (${reason}). Please sign in again.`
+        : 'Invalid or expired session. Please sign in again.',
+    });
     return null;
   }
 }

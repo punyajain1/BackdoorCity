@@ -395,10 +395,12 @@ export default function AdminDashboard() {
         ) : !adminCheck.isAdmin ? (
           <div className="rounded-xl border border-red-900/50 bg-[#0a0a0a] p-8 space-y-4 max-w-[580px] mx-auto mt-8">
             <div className="flex items-center gap-2 text-red-400 text-[12px] font-mono uppercase tracking-wider">
-              <span>⛔ Access Denied</span>
+              <span>{adminCheck.error ? "⚠️ Verification Error" : "⛔ Access Denied"}</span>
             </div>
             <h1 className="text-[20px] font-bold text-white">
-              Your account is not in the admin allowlist
+              {adminCheck.error
+                ? "Could not verify your session with the backend"
+                : "Your account is not in the admin allowlist"}
             </h1>
             <p className="text-[13px] text-[#999] leading-relaxed">
               Signed in as{" "}
@@ -407,16 +409,25 @@ export default function AdminDashboard() {
               </span>
               .
             </p>
-            <div className="rounded-lg border border-[#222] bg-[#111] p-4 text-[12px] text-[#aaa] space-y-1.5">
-              <div className="font-semibold text-white">How to grant access:</div>
-              <p>
-                Add this email to <code className="text-emerald-400">ADMIN_EMAILS</code> in{" "}
-                <code className="text-[#ccc]">backend/.env</code> (comma-separated for multiple
-                admins), then restart the backend server.
-              </p>
-            </div>
-            {adminCheck.error && (
-              <div className="text-[12px] text-red-400">{adminCheck.error}</div>
+            {adminCheck.error ? (
+              <div className="rounded-lg border border-red-900/40 bg-[#111] p-4 text-[12px] text-[#bbb] space-y-2">
+                <div className="text-red-400 font-medium">{adminCheck.error}</div>
+                <p>
+                  Make sure your hosted backend&apos;s{" "}
+                  <code className="text-emerald-400">CLERK_SECRET_KEY</code> matches this site&apos;s
+                  Clerk instance (<code className="text-[#ccc]">sk_live_...</code> for production,{" "}
+                  <code className="text-[#ccc]">sk_test_...</code> for local dev).
+                </p>
+              </div>
+            ) : (
+              <div className="rounded-lg border border-[#222] bg-[#111] p-4 text-[12px] text-[#aaa] space-y-1.5">
+                <div className="font-semibold text-white">How to grant access:</div>
+                <p>
+                  Add this email to <code className="text-emerald-400">ADMIN_EMAILS</code> in your
+                  backend environment (comma-separated for multiple admins), then restart/redeploy
+                  the backend server.
+                </p>
+              </div>
             )}
           </div>
         ) : (
